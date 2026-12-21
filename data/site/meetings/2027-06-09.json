@@ -1,0 +1,292 @@
+{
+  "decided": false,
+  "decision_date": "2027-06-09",
+  "decision_time": "2027-06-09T18:00:00Z",
+  "event_ticker": "KXFEDDECISION-27JUN",
+  "final_pre_decision": {
+    "captured_at": "2026-12-21T23:22:33Z",
+    "comparison": null,
+    "futures": null,
+    "kalshi": {
+      "as_of": "2026-12-21T23:22:33Z",
+      "assumptions": [
+        "'Cut >25bps' valued at -50 bp (open-ended bucket)",
+        "'Hike >25bps' valued at +50 bp (open-ended bucket)"
+      ],
+      "complete": true,
+      "expected_move_bp": 3.9409,
+      "issues": [
+        "KXFEDDECISION-27JUN-H26: one_sided_no_bid"
+      ],
+      "outcomes": [
+        {
+          "ask": 0.03,
+          "ask_size": 746.0,
+          "bid": 0.02,
+          "bid_size": 1.25,
+          "flags": [
+            "ok"
+          ],
+          "half_spread": 0.005,
+          "label": "Cut >25bps",
+          "last": 0.03,
+          "mid": 0.025,
+          "move_bp": -50,
+          "open_ended": true,
+          "open_interest": 1978.25,
+          "probability": 0.0246,
+          "ticker": "KXFEDDECISION-27JUN-C26",
+          "volume": 23363.76
+        },
+        {
+          "ask": 0.1,
+          "ask_size": 38.0,
+          "bid": 0.07,
+          "bid_size": 235.87,
+          "flags": [
+            "ok"
+          ],
+          "half_spread": 0.015,
+          "label": "Cut 25bps",
+          "last": 0.08,
+          "mid": 0.085,
+          "move_bp": -25,
+          "open_ended": false,
+          "open_interest": 19816.09,
+          "probability": 0.0837,
+          "ticker": "KXFEDDECISION-27JUN-C25",
+          "volume": 25746.18
+        },
+        {
+          "ask": 0.63,
+          "ask_size": 139.0,
+          "bid": 0.61,
+          "bid_size": 13.2,
+          "flags": [
+            "ok"
+          ],
+          "half_spread": 0.01,
+          "label": "Fed maintains rate",
+          "last": 0.61,
+          "mid": 0.62,
+          "move_bp": 0,
+          "open_ended": false,
+          "open_interest": 4719.14,
+          "probability": 0.6108,
+          "ticker": "KXFEDDECISION-27JUN-H0",
+          "volume": 7427.77
+        },
+        {
+          "ask": 0.28,
+          "ask_size": 3.33,
+          "bid": 0.27,
+          "bid_size": 9.0,
+          "flags": [
+            "ok"
+          ],
+          "half_spread": 0.005,
+          "label": "Hike 25bps",
+          "last": 0.27,
+          "mid": 0.275,
+          "move_bp": 25,
+          "open_ended": false,
+          "open_interest": 6054.4,
+          "probability": 0.2709,
+          "ticker": "KXFEDDECISION-27JUN-H25",
+          "volume": 10727.35
+        },
+        {
+          "ask": 0.02,
+          "ask_size": 685.5,
+          "bid": null,
+          "bid_size": 0.0,
+          "flags": [
+            "one_sided_no_bid"
+          ],
+          "half_spread": 0.01,
+          "label": "Hike >25bps",
+          "last": 0.02,
+          "mid": 0.01,
+          "move_bp": 50,
+          "open_ended": true,
+          "open_interest": 1185.03,
+          "probability": 0.0099,
+          "ticker": "KXFEDDECISION-27JUN-H26",
+          "volume": 2088.14
+        }
+      ],
+      "raw_sum": 1.015
+    }
+  },
+  "history": [
+    {
+      "band_bp": null,
+      "futures_move_bp": null,
+      "gap_bp": null,
+      "kalshi_move_bp": 3.9409,
+      "label": null,
+      "status": null,
+      "t": "2026-12-21T23:22:33Z"
+    }
+  ],
+  "kalshi_close_time": "2027-06-09T17:59:00Z",
+  "latest": {
+    "captured_at": "2026-12-21T23:22:33Z",
+    "comparison": null,
+    "futures": null,
+    "kalshi": {
+      "as_of": "2026-12-21T23:22:33Z",
+      "assumptions": [
+        "'Cut >25bps' valued at -50 bp (open-ended bucket)",
+        "'Hike >25bps' valued at +50 bp (open-ended bucket)"
+      ],
+      "complete": true,
+      "expected_move_bp": 3.9409,
+      "issues": [
+        "KXFEDDECISION-27JUN-H26: one_sided_no_bid"
+      ],
+      "outcomes": [
+        {
+          "ask": 0.03,
+          "ask_size": 746.0,
+          "bid": 0.02,
+          "bid_size": 1.25,
+          "flags": [
+            "ok"
+          ],
+          "half_spread": 0.005,
+          "label": "Cut >25bps",
+          "last": 0.03,
+          "mid": 0.025,
+          "move_bp": -50,
+          "open_ended": true,
+          "open_interest": 1978.25,
+          "probability": 0.0246,
+          "ticker": "KXFEDDECISION-27JUN-C26",
+          "volume": 23363.76
+        },
+        {
+          "ask": 0.1,
+          "ask_size": 38.0,
+          "bid": 0.07,
+          "bid_size": 235.87,
+          "flags": [
+            "ok"
+          ],
+          "half_spread": 0.015,
+          "label": "Cut 25bps",
+          "last": 0.08,
+          "mid": 0.085,
+          "move_bp": -25,
+          "open_ended": false,
+          "open_interest": 19816.09,
+          "probability": 0.0837,
+          "ticker": "KXFEDDECISION-27JUN-C25",
+          "volume": 25746.18
+        },
+        {
+          "ask": 0.63,
+          "ask_size": 139.0,
+          "bid": 0.61,
+          "bid_size": 13.2,
+          "flags": [
+            "ok"
+          ],
+          "half_spread": 0.01,
+          "label": "Fed maintains rate",
+          "last": 0.61,
+          "mid": 0.62,
+          "move_bp": 0,
+          "open_ended": false,
+          "open_interest": 4719.14,
+          "probability": 0.6108,
+          "ticker": "KXFEDDECISION-27JUN-H0",
+          "volume": 7427.77
+        },
+        {
+          "ask": 0.28,
+          "ask_size": 3.33,
+          "bid": 0.27,
+          "bid_size": 9.0,
+          "flags": [
+            "ok"
+          ],
+          "half_spread": 0.005,
+          "label": "Hike 25bps",
+          "last": 0.27,
+          "mid": 0.275,
+          "move_bp": 25,
+          "open_ended": false,
+          "open_interest": 6054.4,
+          "probability": 0.2709,
+          "ticker": "KXFEDDECISION-27JUN-H25",
+          "volume": 10727.35
+        },
+        {
+          "ask": 0.02,
+          "ask_size": 685.5,
+          "bid": null,
+          "bid_size": 0.0,
+          "flags": [
+            "one_sided_no_bid"
+          ],
+          "half_spread": 0.01,
+          "label": "Hike >25bps",
+          "last": 0.02,
+          "mid": 0.01,
+          "move_bp": 50,
+          "open_ended": true,
+          "open_interest": 1185.03,
+          "probability": 0.0099,
+          "ticker": "KXFEDDECISION-27JUN-H26",
+          "volume": 2088.14
+        }
+      ],
+      "raw_sum": 1.015
+    }
+  },
+  "outcome": null,
+  "rules": {
+    "captured_at": "2026-12-21T23:22:33Z",
+    "rules": [
+      {
+        "label": "Cut >25bps",
+        "primary": "If the Federal Reserve does a Cut of more than 25bps on June 09, 2027, then the market resolves to Yes.",
+        "secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike more than 25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+        "ticker": "KXFEDDECISION-27JUN-C26"
+      },
+      {
+        "label": "Cut 25bps",
+        "primary": "If the Federal Reserve does a Cut of 25bps on June 09, 2027, then the market resolves to Yes.",
+        "secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike more than 25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+        "ticker": "KXFEDDECISION-27JUN-C25"
+      },
+      {
+        "label": "Fed maintains rate",
+        "primary": "If the Federal Reserve does a Hike of 0bps on June 09, 2027, then the market resolves to Yes.",
+        "secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike more than 25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+        "ticker": "KXFEDDECISION-27JUN-H0"
+      },
+      {
+        "label": "Hike 25bps",
+        "primary": "If the Federal Reserve does a Hike of 25bps on June 09, 2027, then the market resolves to Yes.",
+        "secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike more than 25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+        "ticker": "KXFEDDECISION-27JUN-H25"
+      },
+      {
+        "label": "Hike >25bps",
+        "primary": "If the Federal Reserve does a Hike of more than 25bps on June 09, 2027, then the market resolves to Yes.",
+        "secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike more than 25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+        "ticker": "KXFEDDECISION-27JUN-H26"
+      }
+    ],
+    "sha256": "54d28849a4701e1edb252edf556bd4ea9e958eab62fed4ecde6b22b5e17c4541"
+  },
+  "view": {
+    "capture_history": [],
+    "exists": false,
+    "file": "views/2027-06-fomc.md",
+    "first_captured_before_decision": false,
+    "markdown": null
+  }
+}

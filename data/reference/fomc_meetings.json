@@ -1,0 +1,285 @@
+{
+  "meetings": [
+    {
+      "decision_date": "2021-01-27",
+      "has_sep": false,
+      "start_date": "2021-01-26"
+    },
+    {
+      "decision_date": "2021-03-17",
+      "has_sep": true,
+      "start_date": "2021-03-16"
+    },
+    {
+      "decision_date": "2021-04-28",
+      "has_sep": false,
+      "start_date": "2021-04-27"
+    },
+    {
+      "decision_date": "2021-06-16",
+      "has_sep": true,
+      "start_date": "2021-06-15"
+    },
+    {
+      "decision_date": "2021-07-28",
+      "has_sep": false,
+      "start_date": "2021-07-27"
+    },
+    {
+      "decision_date": "2021-09-22",
+      "has_sep": true,
+      "start_date": "2021-09-21"
+    },
+    {
+      "decision_date": "2021-11-03",
+      "has_sep": false,
+      "start_date": "2021-11-02"
+    },
+    {
+      "decision_date": "2021-12-15",
+      "has_sep": true,
+      "start_date": "2021-12-14"
+    },
+    {
+      "decision_date": "2022-01-26",
+      "has_sep": false,
+      "start_date": "2022-01-25"
+    },
+    {
+      "decision_date": "2022-03-16",
+      "has_sep": true,
+      "start_date": "2022-03-15"
+    },
+    {
+      "decision_date": "2022-05-04",
+      "has_sep": false,
+      "start_date": "2022-05-03"
+    },
+    {
+      "decision_date": "2022-06-15",
+      "has_sep": true,
+      "start_date": "2022-06-14"
+    },
+    {
+      "decision_date": "2022-07-27",
+      "has_sep": false,
+      "start_date": "2022-07-26"
+    },
+    {
+      "decision_date": "2022-09-21",
+      "has_sep": true,
+      "start_date": "2022-09-20"
+    },
+    {
+      "decision_date": "2022-11-02",
+      "has_sep": false,
+      "start_date": "2022-11-01"
+    },
+    {
+      "decision_date": "2022-12-14",
+      "has_sep": true,
+      "start_date": "2022-12-13"
+    },
+    {
+      "decision_date": "2023-02-01",
+      "has_sep": false,
+      "start_date": "2023-01-31"
+    },
+    {
+      "decision_date": "2023-03-22",
+      "has_sep": true,
+      "start_date": "2023-03-21"
+    },
+    {
+      "decision_date": "2023-05-03",
+      "has_sep": false,
+      "start_date": "2023-05-02"
+    },
+    {
+      "decision_date": "2023-06-14",
+      "has_sep": true,
+      "start_date": "2023-06-13"
+    },
+    {
+      "decision_date": "2023-07-26",
+      "has_sep": false,
+      "start_date": "2023-07-25"
+    },
+    {
+      "decision_date": "2023-09-20",
+      "has_sep": true,
+      "start_date": "2023-09-19"
+    },
+    {
+      "decision_date": "2023-11-01",
+      "has_sep": false,
+      "start_date": "2023-10-31"
+    },
+    {
+      "decision_date": "2023-12-13",
+      "has_sep": true,
+      "start_date": "2023-12-12"
+    },
+    {
+      "decision_date": "2024-01-31",
+      "has_sep": false,
+      "start_date": "2024-01-30"
+    },
+    {
+      "decision_date": "2024-03-20",
+      "has_sep": true,
+      "start_date": "2024-03-19"
+    },
+    {
+      "decision_date": "2024-05-01",
+      "has_sep": false,
+      "start_date": "2024-04-30"
+    },
+    {
+      "decision_date": "2024-06-12",
+      "has_sep": true,
+      "start_date": "2024-06-11"
+    },
+    {
+      "decision_date": "2024-07-31",
+      "has_sep": false,
+      "start_date": "2024-07-30"
+    },
+    {
+      "decision_date": "2024-09-18",
+      "has_sep": true,
+      "start_date": "2024-09-17"
+    },
+    {
+      "decision_date": "2024-11-07",
+      "has_sep": false,
+      "start_date": "2024-11-06"
+    },
+    {
+      "decision_date": "2024-12-18",
+      "has_sep": true,
+      "start_date": "2024-12-17"
+    },
+    {
+      "decision_date": "2025-01-29",
+      "has_sep": false,
+      "start_date": "2025-01-28"
+    },
+    {
+      "decision_date": "2025-03-19",
+      "has_sep": true,
+      "start_date": "2025-03-18"
+    },
+    {
+      "decision_date": "2025-05-07",
+      "has_sep": false,
+      "start_date": "2025-05-06"
+    },
+    {
+      "decision_date": "2025-06-18",
+      "has_sep": true,
+      "start_date": "2025-06-17"
+    },
+    {
+      "decision_date": "2025-07-30",
+      "has_sep": false,
+      "start_date": "2025-07-29"
+    },
+    {
+      "decision_date": "2025-09-17",
+      "has_sep": true,
+      "start_date": "2025-09-16"
+    },
+    {
+      "decision_date": "2025-10-29",
+      "has_sep": false,
+      "start_date": "2025-10-28"
+    },
+    {
+      "decision_date": "2025-12-10",
+      "has_sep": true,
+      "start_date": "2025-12-09"
+    },
+    {
+      "decision_date": "2026-01-28",
+      "has_sep": false,
+      "start_date": "2026-01-27"
+    },
+    {
+      "decision_date": "2026-03-18",
+      "has_sep": true,
+      "start_date": "2026-03-17"
+    },
+    {
+      "decision_date": "2026-04-29",
+      "has_sep": false,
+      "start_date": "2026-04-28"
+    },
+    {
+      "decision_date": "2026-06-17",
+      "has_sep": true,
+      "start_date": "2026-06-16"
+    },
+    {
+      "decision_date": "2026-07-29",
+      "has_sep": false,
+      "start_date": "2026-07-28"
+    },
+    {
+      "decision_date": "2026-09-16",
+      "has_sep": true,
+      "start_date": "2026-09-15"
+    },
+    {
+      "decision_date": "2026-10-28",
+      "has_sep": false,
+      "start_date": "2026-10-27"
+    },
+    {
+      "decision_date": "2026-12-09",
+      "has_sep": true,
+      "start_date": "2026-12-08"
+    },
+    {
+      "decision_date": "2027-01-27",
+      "has_sep": false,
+      "start_date": "2027-01-26"
+    },
+    {
+      "decision_date": "2027-03-17",
+      "has_sep": true,
+      "start_date": "2027-03-16"
+    },
+    {
+      "decision_date": "2027-04-28",
+      "has_sep": false,
+      "start_date": "2027-04-27"
+    },
+    {
+      "decision_date": "2027-06-09",
+      "has_sep": true,
+      "start_date": "2027-06-08"
+    },
+    {
+      "decision_date": "2027-07-28",
+      "has_sep": false,
+      "start_date": "2027-07-27"
+    },
+    {
+      "decision_date": "2027-09-15",
+      "has_sep": true,
+      "start_date": "2027-09-14"
+    },
+    {
+      "decision_date": "2027-10-27",
+      "has_sep": false,
+      "start_date": "2027-10-26"
+    },
+    {
+      "decision_date": "2027-11-17",
+      "has_sep": true,
+      "start_date": "2027-11-16"
+    }
+  ],
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+}

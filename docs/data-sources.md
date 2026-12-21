@@ -40,8 +40,10 @@ Checked 2026-12-21. Re-check before relying on any of this.
   - s3.5 prohibits access "for any other benchmarking or competitive purposes".
   - s6.4 requires prior written approval for public disclosures relating to Kalshi.
   - Kalshi's separate website data terms could not be read (kalshi.com returned 429).
-  - **Current state:** collection is off and no Kalshi data is committed until
-    Kalshi gives written authorization. See `kalshi-permission-request.md`.
+  - **Authorization:** the repository owner reports that Kalshi gave
+    permission (recorded 2026-12-21). The wording and scope of that permission
+    are held by the owner and should be quoted here. Collection is on from
+    that date. Request draft: `kalshi-permission-request.md`.
 
 ## Fed funds futures (CME ZQ)
 

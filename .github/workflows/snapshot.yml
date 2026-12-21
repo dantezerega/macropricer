@@ -3,24 +3,19 @@ name: snapshot
 # Times are New York time; GitHub handles daylight saving for these schedules.
 # Scheduled runs can be delayed or dropped under load (GitHub docs), so the site
 # always shows actual capture times. Minutes avoid the top of the hour on purpose.
-# COLLECTION IS OFF. Kalshi's Developer Agreement (v1.1, s3.1) prohibits storing
-# or sharing API data without Kalshi's written authorization. To turn collection
-# on after authorization: restore the schedule below, set the repository
-# variable COLLECTION_ENABLED=true, and remove the data/ lines from .gitignore.
-#
-# Times are New York time; GitHub handles daylight saving for these schedules.
-# Scheduled runs can be delayed or dropped under load (GitHub docs), so the site
-# always shows actual capture times. Minutes avoid the top of the hour on purpose.
+# Collection runs only while the repository variable COLLECTION_ENABLED is
+# "true" (Kalshi authorization: see docs/data-sources.md). Futures are captured
+# only if PUBLISH_FUTURES is also "true", which needs a CME license.
 on:
-  # schedule:
-  #   - cron: "7,37 7-19 * * 1-5"      # every 30 min, weekday daytime
-  #     timezone: "America/New_York"
-  #   - cron: "17 0-6,20-23 * * 1-5"   # hourly, weekday nights
-  #     timezone: "America/New_York"
-  #   - cron: "17 * * * 0,6"           # hourly, weekends
-  #     timezone: "America/New_York"
-  #   - cron: "*/5 12-13 * * 1-5"      # every 5 min 12:00-13:55; no-op unless a decision is due
-  #     timezone: "America/New_York"
+  schedule:
+    - cron: "7,37 7-19 * * 1-5"      # every 30 min, weekday daytime
+      timezone: "America/New_York"
+    - cron: "17 0-6,20-23 * * 1-5"   # hourly, weekday nights
+      timezone: "America/New_York"
+    - cron: "17 * * * 0,6"           # hourly, weekends
+      timezone: "America/New_York"
+    - cron: "*/5 12-13 * * 1-5"      # every 5 min 12:00-13:55; no-op unless a decision is due
+      timezone: "America/New_York"
   workflow_dispatch:
 
 permissions:

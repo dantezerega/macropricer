@@ -6,15 +6,13 @@ frictions, and logs the outcome.
 
 ## Status
 
-**Data collection is off, and this repository contains no market data.**
-
-- **Kalshi:** the Developer Agreement (v1.1, s3.1) prohibits storing or sharing
-  API data without Kalshi's written authorization. A request is pending.
+- **Kalshi:** collecting since 2026-12-21, with Kalshi's permission as reported
+  by the repository owner (see [docs/data-sources.md](docs/data-sources.md)).
+  Snapshots are committed to `data/` by a scheduled GitHub Actions job.
 - **CME fed funds futures:** public display needs a CME license. An inquiry is
-  pending.
+  pending, so no futures data or values derived from it are collected or shown.
 
-Until both are resolved, this repo holds only the code, the tests (all on
-synthetic data) and the documentation. See [docs/data-sources.md](docs/data-sources.md).
+Tests run on synthetic data only.
 
 ## Layout
 
@@ -35,13 +33,11 @@ python -m venv .venv
 cd pipeline && ../.venv/bin/python -m pytest -q
 ```
 
-## Turning collection on (only after written authorization)
+## Collection switches
 
-1. Remove the `data/` lines from `.gitignore`.
-2. Restore the `schedule:` block in `.github/workflows/snapshot.yml`.
-3. Set the repository variable `COLLECTION_ENABLED=true`
-   (Settings, then Secrets and variables, then Actions, then Variables).
-4. Futures stay unpublished unless `PUBLISH_FUTURES=true` is also set, which
-   needs a CME license.
+- `COLLECTION_ENABLED` (repository variable): the snapshot job runs only when
+  this is `true`. Set it to anything else to pause collection.
+- `PUBLISH_FUTURES` (repository variable): futures are captured only when this
+  is `true`, which needs a CME license. Default off.
 
 Paper trades only. Not investment advice.
