@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+node_modules/
+.next/
+# Hand-entered futures quotes stay local until CME licensing is confirmed.
+data/futures_manual/*.json
+!data/futures_manual/example.json
+
+# Private working files (never published)
+local/
+
+# Kalshi Developer Agreement v1.1 s3.1 prohibits storing or sharing API data
+# without Kalshi's written authorization. Until that exists, no market data is
+# committed. Remove these lines (and see README "Turning collection on") once
+# authorized.
+data/*
+!data/futures_manual/
+data/futures_manual/*
+!data/futures_manual/example.json

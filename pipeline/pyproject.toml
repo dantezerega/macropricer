@@ -1,0 +1,13 @@
+[project]
+name = "macropricer"
+version = "0.1.0"
+description = "Compare Kalshi and fed funds futures pricing of FOMC decisions"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31", "tzdata>=2024.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

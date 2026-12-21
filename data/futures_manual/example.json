@@ -1,0 +1,7 @@
+{
+  "source": "SYNTHETIC EXAMPLE - replace with where you read the prices (e.g. a licensed feed)",
+  "kind": "settlement",
+  "quotes": [
+    {"contract": "ZQF27", "price": 95.8000, "as_of": "2027-01-04T21:00:00Z"}
+  ]
+}

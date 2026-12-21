@@ -1,0 +1,70 @@
+name: snapshot
+
+# Times are New York time; GitHub handles daylight saving for these schedules.
+# Scheduled runs can be delayed or dropped under load (GitHub docs), so the site
+# always shows actual capture times. Minutes avoid the top of the hour on purpose.
+# COLLECTION IS OFF. Kalshi's Developer Agreement (v1.1, s3.1) prohibits storing
+# or sharing API data without Kalshi's written authorization. To turn collection
+# on after authorization: restore the schedule below, set the repository
+# variable COLLECTION_ENABLED=true, and remove the data/ lines from .gitignore.
+#
+# Times are New York time; GitHub handles daylight saving for these schedules.
+# Scheduled runs can be delayed or dropped under load (GitHub docs), so the site
+# always shows actual capture times. Minutes avoid the top of the hour on purpose.
+on:
+  # schedule:
+  #   - cron: "7,37 7-19 * * 1-5"      # every 30 min, weekday daytime
+  #     timezone: "America/New_York"
+  #   - cron: "17 0-6,20-23 * * 1-5"   # hourly, weekday nights
+  #     timezone: "America/New_York"
+  #   - cron: "17 * * * 0,6"           # hourly, weekends
+  #     timezone: "America/New_York"
+  #   - cron: "*/5 12-13 * * 1-5"      # every 5 min 12:00-13:55; no-op unless a decision is due
+  #     timezone: "America/New_York"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: vars.COLLECTION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r pipeline/requirements.txt
+      - name: Capture
+        id: capture
+        env:
+          PUBLISH_FUTURES: ${{ vars.PUBLISH_FUTURES || 'false' }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          if [ "${{ github.event.schedule }}" = "*/5 12-13 * * 1-5" ]; then
+            python pipeline/scripts/snapshot.py --decision-window-only
+          else
+            python pipeline/scripts/snapshot.py
+          fi
+      - name: Export site data
+        if: steps.capture.outputs.captured == 'true'
+        run: python pipeline/scripts/export_site.py
+      - name: Commit
+        if: steps.capture.outputs.captured == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
