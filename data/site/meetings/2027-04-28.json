@@ -4,11 +4,11 @@
   "decision_time": "2027-04-28T18:00:00Z",
   "event_ticker": "KXFEDDECISION-27APR",
   "final_pre_decision": {
-    "captured_at": "2026-12-21T23:22:33Z",
+    "captured_at": "2026-12-21T23:49:36Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-21T23:22:33Z",
+      "as_of": "2026-12-21T23:49:36Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -42,7 +42,7 @@
           "ask": 0.1,
           "ask_size": 739.51,
           "bid": 0.09,
-          "bid_size": 1561.32,
+          "bid_size": 1503.77,
           "flags": [
             "ok"
           ],
@@ -59,7 +59,7 @@
         },
         {
           "ask": 0.65,
-          "ask_size": 569.0,
+          "ask_size": 564.0,
           "bid": 0.64,
           "bid_size": 52.27,
           "flags": [
@@ -80,7 +80,7 @@
           "ask": 0.24,
           "ask_size": 487.0,
           "bid": 0.23,
-          "bid_size": 97.0,
+          "bid_size": 130.0,
           "flags": [
             "ok"
           ],
@@ -127,15 +127,24 @@
       "label": null,
       "status": null,
       "t": "2026-12-21T23:22:33Z"
+    },
+    {
+      "band_bp": null,
+      "futures_move_bp": null,
+      "gap_bp": null,
+      "kalshi_move_bp": 3.25,
+      "label": null,
+      "status": null,
+      "t": "2026-12-21T23:49:36Z"
     }
   ],
   "kalshi_close_time": "2027-04-28T17:59:00Z",
   "latest": {
-    "captured_at": "2026-12-21T23:22:33Z",
+    "captured_at": "2026-12-21T23:49:36Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-21T23:22:33Z",
+      "as_of": "2026-12-21T23:49:36Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -169,7 +178,7 @@
           "ask": 0.1,
           "ask_size": 739.51,
           "bid": 0.09,
-          "bid_size": 1561.32,
+          "bid_size": 1503.77,
           "flags": [
             "ok"
           ],
@@ -186,7 +195,7 @@
         },
         {
           "ask": 0.65,
-          "ask_size": 569.0,
+          "ask_size": 564.0,
           "bid": 0.64,
           "bid_size": 52.27,
           "flags": [
@@ -207,7 +216,7 @@
           "ask": 0.24,
           "ask_size": 487.0,
           "bid": 0.23,
-          "bid_size": 97.0,
+          "bid_size": 130.0,
           "flags": [
             "ok"
           ],

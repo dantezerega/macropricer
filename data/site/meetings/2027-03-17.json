@@ -4,11 +4,11 @@
   "decision_time": "2027-03-17T18:00:00Z",
   "event_ticker": "KXFEDDECISION-27MAR",
   "final_pre_decision": {
-    "captured_at": "2026-12-21T23:22:33Z",
+    "captured_at": "2026-12-21T23:49:36Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-21T23:22:33Z",
+      "as_of": "2026-12-21T23:49:36Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -38,7 +38,7 @@
         },
         {
           "ask": 0.04,
-          "ask_size": 1281.28,
+          "ask_size": 881.29,
           "bid": 0.03,
           "bid_size": 2257.21,
           "flags": [
@@ -76,7 +76,7 @@
         },
         {
           "ask": 0.63,
-          "ask_size": 1360.1,
+          "ask_size": 1039.1,
           "bid": 0.62,
           "bid_size": 1169.99,
           "flags": [
@@ -125,15 +125,24 @@
       "label": null,
       "status": null,
       "t": "2026-12-21T23:22:33Z"
+    },
+    {
+      "band_bp": null,
+      "futures_move_bp": null,
+      "gap_bp": null,
+      "kalshi_move_bp": 14.1148,
+      "label": null,
+      "status": null,
+      "t": "2026-12-21T23:49:36Z"
     }
   ],
   "kalshi_close_time": "2027-03-17T17:59:00Z",
   "latest": {
-    "captured_at": "2026-12-21T23:22:33Z",
+    "captured_at": "2026-12-21T23:49:36Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-21T23:22:33Z",
+      "as_of": "2026-12-21T23:49:36Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -163,7 +172,7 @@
         },
         {
           "ask": 0.04,
-          "ask_size": 1281.28,
+          "ask_size": 881.29,
           "bid": 0.03,
           "bid_size": 2257.21,
           "flags": [
@@ -201,7 +210,7 @@
         },
         {
           "ask": 0.63,
-          "ask_size": 1360.1,
+          "ask_size": 1039.1,
           "bid": 0.62,
           "bid_size": 1169.99,
           "flags": [
