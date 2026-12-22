@@ -20,3 +20,6 @@ web/.state-current/
 # Design tool output (screenshots, scratch)
 .taste-skill/
 .state-current/
+
+# Vercel CLI link
+.vercel
