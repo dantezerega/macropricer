@@ -12,3 +12,9 @@ data/futures_manual/*.json
 # Private working files (never published)
 local/
 
+next-env.d.ts
+.next-*/
+*.tsbuildinfo
+
+# Design tool output (screenshots, scratch)
+.taste-skill/

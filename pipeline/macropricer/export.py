@@ -282,6 +282,7 @@ def build(root: Path = storage.DATA, now: datetime | None = None, views_dir: Pat
             "zq_tick": config.ZQ_TICK,
             "zq_tick_verified": config.ZQ_TICK_VERIFIED,
             "late_month_amplification": config.LATE_MONTH_AMPLIFICATION,
+            "stale_after_seconds": config.STALE_AFTER_SECONDS,
         },
         "next_meeting": (
             {"decision_date": upcoming[0]["decision_date"], "decision_time": upcoming[0]["decision_time"],
