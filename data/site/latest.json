@@ -14,7 +14,7 @@
     "zq_tick": 0.005,
     "zq_tick_verified": false
   },
-  "code_version": "22feb24e6db7",
+  "code_version": "110432930036",
   "collection_started": "2026-12-21T23:22:33Z",
   "effr": {
     "date": "2026-12-18",
@@ -23,18 +23,45 @@
     "target_high": 4.25,
     "target_low": 4.0
   },
-  "generated_at": "2026-12-21T23:59:52Z",
+  "generated_at": "2026-12-22T00:19:34Z",
   "meeting_files": [
     "2027-01-27",
     "2027-03-17",
     "2027-04-28",
     "2027-06-09"
   ],
+  "meeting_index": [
+    {
+      "decided": false,
+      "decision_date": "2027-01-27",
+      "event_ticker": "KXFEDDECISION-27JAN",
+      "has_view": false
+    },
+    {
+      "decided": false,
+      "decision_date": "2027-03-17",
+      "event_ticker": "KXFEDDECISION-27MAR",
+      "has_view": false
+    },
+    {
+      "decided": false,
+      "decision_date": "2027-04-28",
+      "event_ticker": "KXFEDDECISION-27APR",
+      "has_view": false
+    },
+    {
+      "decided": false,
+      "decision_date": "2027-06-09",
+      "event_ticker": "KXFEDDECISION-27JUN",
+      "has_view": false
+    }
+  ],
   "next_meeting": {
     "decision_date": "2027-01-27",
     "decision_time": "2027-01-27T19:00:00Z",
     "event_ticker": "KXFEDDECISION-27JAN"
   },
+  "repo_url": "https://github.com/dantezerega/macropricer",
   "snapshot_count": 2,
   "sources": {
     "effr": {
@@ -42,7 +69,7 @@
       "last_attempt": "2026-12-21T23:49:36Z",
       "last_attempt_ok": true,
       "last_error": null,
-      "stale": false
+      "stale": true
     },
     "futures": {
       "note": "futures not published pending CME data licensing",
@@ -68,6 +95,7 @@
           "gap_bp": null,
           "kalshi_move_bp": 20.9756,
           "label": null,
+          "rebuilt": false,
           "status": null,
           "t": "2026-12-21T23:22:33Z"
         },
@@ -77,6 +105,7 @@
           "gap_bp": null,
           "kalshi_move_bp": 20.9756,
           "label": null,
+          "rebuilt": false,
           "status": null,
           "t": "2026-12-21T23:49:36Z"
         }
@@ -195,7 +224,8 @@
             }
           ],
           "raw_sum": 1.025
-        }
+        },
+        "rebuilt": false
       }
     },
     {
@@ -209,6 +239,7 @@
           "gap_bp": null,
           "kalshi_move_bp": 14.1148,
           "label": null,
+          "rebuilt": false,
           "status": null,
           "t": "2026-12-21T23:22:33Z"
         },
@@ -218,6 +249,7 @@
           "gap_bp": null,
           "kalshi_move_bp": 14.1148,
           "label": null,
+          "rebuilt": false,
           "status": null,
           "t": "2026-12-21T23:49:36Z"
         }
@@ -333,7 +365,8 @@
             }
           ],
           "raw_sum": 1.045
-        }
+        },
+        "rebuilt": false
       }
     },
     {
@@ -347,6 +380,7 @@
           "gap_bp": null,
           "kalshi_move_bp": 3.25,
           "label": null,
+          "rebuilt": false,
           "status": null,
           "t": "2026-12-21T23:22:33Z"
         },
@@ -356,6 +390,7 @@
           "gap_bp": null,
           "kalshi_move_bp": 3.25,
           "label": null,
+          "rebuilt": false,
           "status": null,
           "t": "2026-12-21T23:49:36Z"
         }
@@ -473,7 +508,8 @@
             }
           ],
           "raw_sum": 1.0
-        }
+        },
+        "rebuilt": false
       }
     },
     {
@@ -487,6 +523,7 @@
           "gap_bp": null,
           "kalshi_move_bp": 3.9409,
           "label": null,
+          "rebuilt": false,
           "status": null,
           "t": "2026-12-21T23:22:33Z"
         },
@@ -496,6 +533,7 @@
           "gap_bp": null,
           "kalshi_move_bp": 4.5567,
           "label": null,
+          "rebuilt": false,
           "status": null,
           "t": "2026-12-21T23:49:36Z"
         }
@@ -613,7 +651,8 @@
             }
           ],
           "raw_sum": 1.015
-        }
+        },
+        "rebuilt": false
       }
     }
   ]

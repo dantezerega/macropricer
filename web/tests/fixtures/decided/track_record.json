@@ -1,0 +1,19 @@
+{
+ "generated_at": "2027-01-29T18:50:00Z",
+ "meetings": [
+  {
+   "actual_move_bp": 25,
+   "decision_date": "2027-01-27",
+   "final_snapshot_at": "2027-01-27T18:50:00Z",
+   "futures_error_bp": null,
+   "futures_move_bp": null,
+   "kalshi_error_bp": -16.5829,
+   "kalshi_move_bp": 8.4171,
+   "view_file": "views/2027-01-fomc.md",
+   "view_first_captured_before_decision": true
+  }
+ ],
+ "note": "Sample is small; no conclusions are drawn from it.",
+ "sample_size": 1,
+ "synthetic": true
+}

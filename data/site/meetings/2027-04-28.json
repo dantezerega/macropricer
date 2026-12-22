@@ -116,7 +116,8 @@
         }
       ],
       "raw_sum": 1.0
-    }
+    },
+    "rebuilt": false
   },
   "history": [
     {
@@ -125,6 +126,7 @@
       "gap_bp": null,
       "kalshi_move_bp": 3.25,
       "label": null,
+      "rebuilt": false,
       "status": null,
       "t": "2026-12-21T23:22:33Z"
     },
@@ -134,11 +136,13 @@
       "gap_bp": null,
       "kalshi_move_bp": 3.25,
       "label": null,
+      "rebuilt": false,
       "status": null,
       "t": "2026-12-21T23:49:36Z"
     }
   ],
   "kalshi_close_time": "2027-04-28T17:59:00Z",
+  "kalshi_series": "KXFEDDECISION",
   "latest": {
     "captured_at": "2026-12-21T23:49:36Z",
     "comparison": null,
@@ -252,7 +256,8 @@
         }
       ],
       "raw_sum": 1.0
-    }
+    },
+    "rebuilt": false
   },
   "outcome": null,
   "rules": {
@@ -293,6 +298,7 @@
   },
   "view": {
     "capture_history": [],
+    "commits": [],
     "exists": false,
     "file": "views/2027-04-fomc.md",
     "first_captured_before_decision": false,

@@ -1,6 +1,6 @@
 ---
 # Copy to views/YYYY-MM-fomc.md (month of the decision), fill in, commit BEFORE the decision.
-# Every snapshot records this file's SHA-256, so the capture time proves when it existed.
+# Every snapshot records this file's SHA-256; the capture time supports (does not prove) when it existed.
 meeting: YYYY-MM-DD          # decision date
 published: YYYY-MM-DDTHH:MM:SSZ
 status: paper                # all trades are paper trades

@@ -1,0 +1,368 @@
+{
+ "decided": false,
+ "decision_date": "2027-01-27",
+ "decision_time": "2027-01-27T19:00:00Z",
+ "event_ticker": "SYN-27JAN",
+ "final_pre_decision": {
+  "captured_at": "2027-01-05T01:00:00Z",
+  "comparison": null,
+  "futures": null,
+  "kalshi": {
+   "as_of": "2027-01-05T01:00:00Z",
+   "assumptions": [
+    "'Cut >25bps' valued at -50 bp (open-ended bucket)",
+    "'Hike >25bps' valued at +50 bp (open-ended bucket)"
+   ],
+   "complete": true,
+   "expected_move_bp": 8.4171,
+   "issues": [
+    "SYN-27JAN-C26: one_sided_no_bid"
+   ],
+   "outcomes": [
+    {
+     "ask": 0.01,
+     "ask_size": 500.0,
+     "bid": null,
+     "bid_size": 0.0,
+     "flags": [
+      "one_sided_no_bid"
+     ],
+     "half_spread": 0.005,
+     "label": "Cut >25bps",
+     "last": null,
+     "mid": 0.005,
+     "move_bp": -50,
+     "open_ended": true,
+     "open_interest": 500.0,
+     "probability": 0.005,
+     "ticker": "SYN-27JAN-C26",
+     "volume": 1000.0
+    },
+    {
+     "ask": 0.03,
+     "ask_size": 500.0,
+     "bid": 0.02,
+     "bid_size": 500.0,
+     "flags": [
+      "ok"
+     ],
+     "half_spread": 0.005,
+     "label": "Cut 25bps",
+     "last": null,
+     "mid": 0.025,
+     "move_bp": -25,
+     "open_ended": false,
+     "open_interest": 500.0,
+     "probability": 0.0251,
+     "ticker": "SYN-27JAN-C25",
+     "volume": 1000.0
+    },
+    {
+     "ask": 0.62,
+     "ask_size": 500.0,
+     "bid": 0.6,
+     "bid_size": 500.0,
+     "flags": [
+      "ok"
+     ],
+     "half_spread": 0.01,
+     "label": "Fed maintains rate",
+     "last": null,
+     "mid": 0.61,
+     "move_bp": 0,
+     "open_ended": false,
+     "open_interest": 500.0,
+     "probability": 0.6131,
+     "ticker": "SYN-27JAN-H0",
+     "volume": 1000.0
+    },
+    {
+     "ask": 0.35,
+     "ask_size": 500.0,
+     "bid": 0.33,
+     "bid_size": 500.0,
+     "flags": [
+      "ok"
+     ],
+     "half_spread": 0.01,
+     "label": "Hike 25bps",
+     "last": null,
+     "mid": 0.34,
+     "move_bp": 25,
+     "open_ended": false,
+     "open_interest": 500.0,
+     "probability": 0.3417,
+     "ticker": "SYN-27JAN-H25",
+     "volume": 1000.0
+    },
+    {
+     "ask": 0.02,
+     "ask_size": 500.0,
+     "bid": 0.01,
+     "bid_size": 500.0,
+     "flags": [
+      "ok"
+     ],
+     "half_spread": 0.005,
+     "label": "Hike >25bps",
+     "last": null,
+     "mid": 0.015,
+     "move_bp": 50,
+     "open_ended": true,
+     "open_interest": 500.0,
+     "probability": 0.0151,
+     "ticker": "SYN-27JAN-H26",
+     "volume": 1000.0
+    }
+   ],
+   "raw_sum": 0.995
+  },
+  "rebuilt": false
+ },
+ "history": [
+  {
+   "band_bp": null,
+   "futures_move_bp": null,
+   "gap_bp": null,
+   "kalshi_move_bp": 8.4171,
+   "label": null,
+   "rebuilt": false,
+   "status": null,
+   "t": "2027-01-04T15:00:00Z"
+  },
+  {
+   "band_bp": null,
+   "futures_move_bp": null,
+   "gap_bp": null,
+   "kalshi_move_bp": 8.4171,
+   "label": null,
+   "rebuilt": false,
+   "status": null,
+   "t": "2027-01-04T15:30:00Z"
+  },
+  {
+   "band_bp": null,
+   "futures_move_bp": null,
+   "gap_bp": null,
+   "kalshi_move_bp": 8.4171,
+   "label": null,
+   "rebuilt": false,
+   "status": null,
+   "t": "2027-01-04T16:00:00Z"
+  },
+  {
+   "band_bp": null,
+   "futures_move_bp": null,
+   "gap_bp": null,
+   "kalshi_move_bp": 8.4171,
+   "label": null,
+   "rebuilt": false,
+   "status": null,
+   "t": "2027-01-04T16:30:00Z"
+  },
+  {
+   "band_bp": null,
+   "futures_move_bp": null,
+   "gap_bp": null,
+   "kalshi_move_bp": 8.4171,
+   "label": null,
+   "rebuilt": false,
+   "status": null,
+   "t": "2027-01-04T17:00:00Z"
+  },
+  {
+   "band_bp": null,
+   "futures_move_bp": null,
+   "gap_bp": null,
+   "kalshi_move_bp": 8.4171,
+   "label": null,
+   "rebuilt": false,
+   "status": null,
+   "t": "2027-01-04T17:30:00Z"
+  },
+  {
+   "band_bp": null,
+   "futures_move_bp": null,
+   "gap_bp": null,
+   "kalshi_move_bp": 8.4171,
+   "label": null,
+   "rebuilt": false,
+   "status": null,
+   "t": "2027-01-05T00:00:00Z"
+  },
+  {
+   "band_bp": null,
+   "futures_move_bp": null,
+   "gap_bp": null,
+   "kalshi_move_bp": 8.4171,
+   "label": null,
+   "rebuilt": false,
+   "status": null,
+   "t": "2027-01-05T01:00:00Z"
+  }
+ ],
+ "kalshi_close_time": "2027-01-27T18:59:00Z",
+ "kalshi_series": "SYN",
+ "latest": {
+  "captured_at": "2027-01-05T01:00:00Z",
+  "comparison": null,
+  "futures": null,
+  "kalshi": {
+   "as_of": "2027-01-05T01:00:00Z",
+   "assumptions": [
+    "'Cut >25bps' valued at -50 bp (open-ended bucket)",
+    "'Hike >25bps' valued at +50 bp (open-ended bucket)"
+   ],
+   "complete": true,
+   "expected_move_bp": 8.4171,
+   "issues": [
+    "SYN-27JAN-C26: one_sided_no_bid"
+   ],
+   "outcomes": [
+    {
+     "ask": 0.01,
+     "ask_size": 500.0,
+     "bid": null,
+     "bid_size": 0.0,
+     "flags": [
+      "one_sided_no_bid"
+     ],
+     "half_spread": 0.005,
+     "label": "Cut >25bps",
+     "last": null,
+     "mid": 0.005,
+     "move_bp": -50,
+     "open_ended": true,
+     "open_interest": 500.0,
+     "probability": 0.005,
+     "ticker": "SYN-27JAN-C26",
+     "volume": 1000.0
+    },
+    {
+     "ask": 0.03,
+     "ask_size": 500.0,
+     "bid": 0.02,
+     "bid_size": 500.0,
+     "flags": [
+      "ok"
+     ],
+     "half_spread": 0.005,
+     "label": "Cut 25bps",
+     "last": null,
+     "mid": 0.025,
+     "move_bp": -25,
+     "open_ended": false,
+     "open_interest": 500.0,
+     "probability": 0.0251,
+     "ticker": "SYN-27JAN-C25",
+     "volume": 1000.0
+    },
+    {
+     "ask": 0.62,
+     "ask_size": 500.0,
+     "bid": 0.6,
+     "bid_size": 500.0,
+     "flags": [
+      "ok"
+     ],
+     "half_spread": 0.01,
+     "label": "Fed maintains rate",
+     "last": null,
+     "mid": 0.61,
+     "move_bp": 0,
+     "open_ended": false,
+     "open_interest": 500.0,
+     "probability": 0.6131,
+     "ticker": "SYN-27JAN-H0",
+     "volume": 1000.0
+    },
+    {
+     "ask": 0.35,
+     "ask_size": 500.0,
+     "bid": 0.33,
+     "bid_size": 500.0,
+     "flags": [
+      "ok"
+     ],
+     "half_spread": 0.01,
+     "label": "Hike 25bps",
+     "last": null,
+     "mid": 0.34,
+     "move_bp": 25,
+     "open_ended": false,
+     "open_interest": 500.0,
+     "probability": 0.3417,
+     "ticker": "SYN-27JAN-H25",
+     "volume": 1000.0
+    },
+    {
+     "ask": 0.02,
+     "ask_size": 500.0,
+     "bid": 0.01,
+     "bid_size": 500.0,
+     "flags": [
+      "ok"
+     ],
+     "half_spread": 0.005,
+     "label": "Hike >25bps",
+     "last": null,
+     "mid": 0.015,
+     "move_bp": 50,
+     "open_ended": true,
+     "open_interest": 500.0,
+     "probability": 0.0151,
+     "ticker": "SYN-27JAN-H26",
+     "volume": 1000.0
+    }
+   ],
+   "raw_sum": 0.995
+  },
+  "rebuilt": false
+ },
+ "outcome": null,
+ "rules": {
+  "captured_at": "2027-01-04T15:00:00Z",
+  "rules": [
+   {
+    "label": "Cut >25bps",
+    "primary": "SYNTHETIC rules",
+    "secondary": "SYNTHETIC",
+    "ticker": "SYN-27JAN-C26"
+   },
+   {
+    "label": "Cut 25bps",
+    "primary": "SYNTHETIC rules",
+    "secondary": "SYNTHETIC",
+    "ticker": "SYN-27JAN-C25"
+   },
+   {
+    "label": "Fed maintains rate",
+    "primary": "SYNTHETIC rules",
+    "secondary": "SYNTHETIC",
+    "ticker": "SYN-27JAN-H0"
+   },
+   {
+    "label": "Hike 25bps",
+    "primary": "SYNTHETIC rules",
+    "secondary": "SYNTHETIC",
+    "ticker": "SYN-27JAN-H25"
+   },
+   {
+    "label": "Hike >25bps",
+    "primary": "SYNTHETIC rules",
+    "secondary": "SYNTHETIC",
+    "ticker": "SYN-27JAN-H26"
+   }
+  ],
+  "sha256": "99e96547c7958603100f8030417aa92c95d6af59e1ac375c2fa710eff0ac1526"
+ },
+ "synthetic": true,
+ "view": {
+  "capture_history": [],
+  "commits": [],
+  "exists": false,
+  "file": "views/2027-01-fomc.md",
+  "first_captured_before_decision": false,
+  "markdown": null
+ }
+}

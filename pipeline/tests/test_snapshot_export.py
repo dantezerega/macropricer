@@ -160,3 +160,39 @@ def test_decision_window_dst():
     assert not in_decision_window([MAR], datetime(2027, 3, 17, 18, 1, tzinfo=UTC))
     # EST: Jan 27 decision at 19:00Z, so 18:30Z is inside.
     assert in_decision_window([JAN], datetime(2027, 1, 27, 18, 30, tzinfo=UTC))
+
+
+def test_snapshot_links_its_workflow_run(root, monkeypatch):
+    monkeypatch.setenv("GITHUB_RUN_ID", "123")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "example/repo")
+    monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
+    (root / "views" / "2027-01-fomc.md").write_text("paper trade view (synthetic)", encoding="utf-8")
+    rec = run(root, T, ok_fetchers())
+    assert rec["run"] == {"id": "123", "url": "https://github.com/example/repo/actions/runs/123"}
+    export.build(root / "data", now=T, views_dir=root / "views")
+    import json
+    doc = json.loads((root / "data" / "site" / "meetings" / "2027-01-27.json").read_text(encoding="utf-8"))
+    assert doc["view"]["capture_history"][0]["run_url"].endswith("/actions/runs/123")
+
+
+def test_no_run_link_outside_actions(root, monkeypatch):
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    assert "run" not in run(root, T, ok_fetchers())
+
+
+def test_rebuilt_snapshots_never_enter_track_record(root):
+    pre = datetime(2027, 1, 27, 18, 50, tzinfo=UTC)
+    live = datetime(2027, 1, 27, 17, 0, tzinfo=UTC)
+    run(root, live, ok_fetchers(as_of=live))
+    # A later snapshot marked as rebuilt (synthetic) must not be chosen as final.
+    rec, side = capture(ok_fetchers(as_of=pre), pre, root / "views", False)
+    rec["rebuilt"] = True
+    store(rec, side, root / "data")
+    site = export.build(root / "data", now=pre + timedelta(days=1), views_dir=root / "views")
+    import json
+    tr = json.loads((root / "data" / "site" / "track_record.json").read_text(encoding="utf-8"))
+    assert tr["meetings"][0]["final_snapshot_at"] == "2027-01-27T17:00:00Z"
+    doc = json.loads((root / "data" / "site" / "meetings" / "2027-01-27.json").read_text(encoding="utf-8"))
+    assert [h["rebuilt"] for h in doc["history"]] == [False, True]
+    assert [m["decision_date"] for m in site["meeting_index"]] == ["2027-01-27", "2027-03-17"][: len(site["meeting_index"])]
+    assert site["meeting_index"][0]["decided"] is True

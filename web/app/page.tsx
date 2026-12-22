@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Countdown } from "@/components/Countdown";
 import { Distribution } from "@/components/Distribution";
 import { Freshness } from "@/components/Freshness";
@@ -55,7 +56,9 @@ export default async function Home() {
           ) : (
             <KalshiHeadline s={s} decisionDate={next.decision_date} />
           )}
-          <p className="readout">{readout}</p>
+          <p className="readout">
+            {readout} <Link href={`/meetings/${next.decision_date}`}>Meeting detail</Link>
+          </p>
           {s.kalshi.outcomes.length > 0 && (
             <Distribution
               outcomes={s.kalshi.outcomes}

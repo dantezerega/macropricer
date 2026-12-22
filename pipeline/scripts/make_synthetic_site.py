@@ -1,7 +1,7 @@
 """Generate SYNTHETIC site data for previewing the full-comparison state.
 
-Every number here is made up. Output goes to web/lib/synthetic/ and is marked
-"synthetic": true at the top level; the web app refuses it in production.
+Every number here is made up. Output goes to web/lib/synthetic/site.json and is
+marked "synthetic": true at the top level; the web app refuses it in production.
 
   python pipeline/scripts/make_synthetic_site.py
 """
@@ -87,12 +87,20 @@ def main() -> None:
             t += timedelta(minutes=30) if 12 <= t.hour < 24 else timedelta(hours=1)
 
         latest = export.build(root, now=end + timedelta(minutes=5), views_dir=views)
-        OUT.mkdir(parents=True, exist_ok=True)
+        site = root / "site"
+        meetings = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted((site / "meetings").glob("*.json"))}
+        for m in meetings.values():
+            m["synthetic"] = True
+        track = json.loads((site / "track_record.json").read_text(encoding="utf-8"))
         latest["synthetic"] = True
         latest["code_version"] = SRC
-        (OUT / "latest.json").write_text(json.dumps(latest, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-        print(f"wrote {OUT / 'latest.json'}: {latest['snapshot_count']} synthetic snapshots")
-
+        bundle = {"synthetic": True, "latest": latest, "meetings": meetings, "track_record": track}
+        OUT.mkdir(parents=True, exist_ok=True)
+        old = OUT / "latest.json"
+        if old.exists():
+            old.unlink()
+        (OUT / "site.json").write_text(json.dumps(bundle, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"wrote {OUT / 'site.json'}: {latest['snapshot_count']} synthetic snapshots, {len(meetings)} meetings")
 
 if __name__ == "__main__":
     main()

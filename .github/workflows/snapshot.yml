@@ -32,6 +32,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # full history: the export links each view file's commits
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

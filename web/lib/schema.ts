@@ -66,6 +66,7 @@ const ComparisonSchema = z.object({
 
 export const SummarySchema = z.object({
   captured_at: iso,
+  rebuilt: z.boolean().optional(),
   kalshi: KalshiSchema,
   futures: FuturesSchema.nullable(),
   comparison: ComparisonSchema.nullable(),
@@ -79,6 +80,7 @@ export const HistoryPointSchema = z.object({
   band_bp: nnum,
   label: z.string().nullable(),
   status: z.string().nullable(),
+  rebuilt: z.boolean().optional(),
 });
 
 const SourceStatusSchema = z.object({
@@ -109,6 +111,7 @@ export const LatestSchema = z.object({
     kalshi_fee_verified: z.boolean(),
     zq_tick: num,
     zq_tick_verified: z.boolean(),
+    late_month_amplification: num,
     stale_after_seconds: z.object({ kalshi: num, futures: num, effr: num }),
   }),
   next_meeting: z
@@ -123,6 +126,77 @@ export const LatestSchema = z.object({
       history: z.array(HistoryPointSchema),
     }),
   ),
+  meeting_index: z
+    .array(z.object({ decision_date: z.string(), decided: z.boolean(), event_ticker: z.string(), has_view: z.boolean() }))
+    .optional(),
+  repo_url: z.string().optional(),
+});
+
+const OutcomeRecordSchema = z.object({
+  decision_date: z.string(),
+  move_bp: z.number(),
+  target_before: z.array(num).optional(),
+  target_after: z.array(num).optional(),
+  before_fixing_date: z.string().optional(),
+  after_fixing_date: z.string().optional(),
+  source: z.string().optional(),
+  kalshi_settled_move_bp: nnum.optional(),
+  recorded_at: iso.optional(),
+  flags: z.array(z.string()).optional(),
+});
+
+export const MeetingSchema = z.object({
+  synthetic: z.boolean().optional(),
+  decision_date: z.string(),
+  decision_time: iso,
+  event_ticker: z.string(),
+  kalshi_close_time: iso,
+  decided: z.boolean(),
+  latest: SummarySchema,
+  history: z.array(HistoryPointSchema),
+  final_pre_decision: SummarySchema.nullable(),
+  outcome: OutcomeRecordSchema.nullable(),
+  view: z.object({
+    file: z.string(),
+    exists: z.boolean(),
+    markdown: z.string().nullable(),
+    capture_history: z.array(
+      z.object({
+        first_captured_at: iso,
+        sha256: z.string(),
+        run_url: z.string().nullable().optional(),
+        code_version: z.string().nullable().optional(),
+      }),
+    ),
+    commits: z.array(z.object({ sha: z.string(), committed_at: iso })).optional(),
+    first_captured_before_decision: z.boolean(),
+  }),
+  rules: z
+    .object({
+      captured_at: iso,
+      sha256: z.string().optional(),
+      rules: z.array(z.object({ ticker: z.string(), label: z.string(), primary: z.string(), secondary: z.string() })),
+    })
+    .nullable(),
+});
+
+export const TrackRecordSchema = z.object({
+  generated_at: iso,
+  sample_size: z.number().int().nonnegative(),
+  note: z.string(),
+  meetings: z.array(
+    z.object({
+      decision_date: z.string(),
+      final_snapshot_at: iso.nullable(),
+      kalshi_move_bp: nnum,
+      futures_move_bp: nnum,
+      actual_move_bp: nnum,
+      kalshi_error_bp: nnum,
+      futures_error_bp: nnum,
+      view_file: z.string().nullable(),
+      view_first_captured_before_decision: z.boolean(),
+    }),
+  ),
 });
 
 export type Latest = z.infer<typeof LatestSchema>;
@@ -130,3 +204,5 @@ export type Summary = z.infer<typeof SummarySchema>;
 export type Outcome = z.infer<typeof OutcomeSchema>;
 export type HistoryPoint = z.infer<typeof HistoryPointSchema>;
 export type Upcoming = Latest["upcoming"][number];
+export type Meeting = z.infer<typeof MeetingSchema>;
+export type TrackRecord = z.infer<typeof TrackRecordSchema>;

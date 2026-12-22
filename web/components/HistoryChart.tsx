@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { HistoryPoint } from "@/lib/schema";
 import { niceRange, segments, type Pt } from "@/lib/series";
-import { fmtBp, fmtDateTimeET } from "@/lib/format";
+import { fmtBp, fmtBpAbs, fmtDateTimeET } from "@/lib/format";
 
 const H = 236;
 const M = { l: 52, r: 14, t: 14, b: 40 };
@@ -30,8 +30,9 @@ function timeTicks(t0: number, t1: number, width: number): { t: number; label: s
 export type Series = { key: "kalshi_move_bp" | "futures_move_bp"; name: string; className: string };
 
 export function HistoryChart({
-  points, series, title, watermark,
-}: { points: HistoryPoint[]; series: Series[]; title: string; watermark?: string }) {
+  points, series, title, watermark, showGap = false,
+}: { points: HistoryPoint[]; series: Series[]; title: string; watermark?: string; showGap?: boolean }) {
+  const rebuiltCount = points.filter((p) => p.rebuilt).length;
   const wrap = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(720);
   useEffect(() => {
@@ -107,10 +108,20 @@ export function HistoryChart({
             <g key={`${s.key}-${i}`} className={s.className}>
               {seg.length > 1 && <path d={path(seg)} className="line" />}
               {seg.length <= 3 && seg.map((p) => <circle key={p.t} cx={x(p.t)} cy={y(p.v)} r={3} className="dot" />)}
+              {seg.filter((p) => p.rebuilt).map((p) => (
+                <circle key={`r${p.t}`} cx={x(p.t)} cy={y(p.v)} r={4} className="rebuilt-dot" />
+              ))}
             </g>
           )),
         )}
       </svg>
+      {rebuiltCount > 0 && (
+        <p className="small">
+          <span className="key-rebuilt" aria-hidden="true" /> Hollow circles: {rebuiltCount} snapshot
+          {rebuiltCount > 1 ? "s" : ""} rebuilt after the fact from 1-minute candlesticks, not captured live. Rebuilt
+          snapshots are never used in the track record.
+        </p>
+      )}
       <details className="chart-data">
         <summary>Chart data ({points.length} snapshots{gaps.length ? `, ${gaps.length} gap${gaps.length > 1 ? "s" : ""}` : ""})</summary>
         <div className="table-scroll">
@@ -121,15 +132,22 @@ export function HistoryChart({
                 {series.map((s) => (
                   <th scope="col" key={s.key} className="r">{s.name}</th>
                 ))}
+                {showGap && <th scope="col" className="r">Gap</th>}
+                {showGap && <th scope="col" className="r">Band</th>}
               </tr>
             </thead>
             <tbody>
               {[...points].reverse().map((p) => (
                 <tr key={p.t}>
-                  <td>{fmtDateTimeET(p.t)}</td>
+                  <td>
+                    {fmtDateTimeET(p.t)}
+                    {p.rebuilt && <span className="tag">rebuilt</span>}
+                  </td>
                   {series.map((s) => (
                     <td key={s.key} className="r num">{fmtBp(p[s.key])}</td>
                   ))}
+                  {showGap && <td className="r num">{fmtBp(p.gap_bp)}</td>}
+                  {showGap && <td className="r num">{p.band_bp == null ? "n/a" : `\u00b1${fmtBpAbs(p.band_bp)}`}</td>}
                 </tr>
               ))}
             </tbody>

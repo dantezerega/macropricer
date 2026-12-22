@@ -9,7 +9,9 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "check:output": "node scripts/check-output.mjs"
+    "check:output": "node scripts/check-output.mjs",
+    "check:states": "node scripts/check-states.mjs",
+    "check:browser": "node scripts/browser-check.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

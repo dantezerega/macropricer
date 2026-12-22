@@ -5,7 +5,7 @@ import type { HistoryPoint } from "./schema";
  * scheduling delays. A longer spacing is shown as a gap. */
 export const MAX_SPACING_MINUTES = 135;
 
-export type Pt = { t: number; v: number };
+export type Pt = { t: number; v: number; rebuilt: boolean };
 export type Gap = { from: number; to: number };
 
 export function segments(
@@ -30,7 +30,7 @@ export function segments(
       if (cur.length) segs.push(cur);
       cur = [];
     } else {
-      cur.push({ t, v });
+      cur.push({ t, v, rebuilt: Boolean(p.rebuilt) });
     }
     prevT = t;
   }

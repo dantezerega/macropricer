@@ -14,7 +14,9 @@ local/
 
 next-env.d.ts
 .next-*/
+web/.state-current/
 *.tsbuildinfo
 
 # Design tool output (screenshots, scratch)
 .taste-skill/
+.state-current/

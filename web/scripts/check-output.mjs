@@ -44,8 +44,10 @@ function walk(dir) {
     for (const [re, what] of banned) if (re.test(text)) hits.push(`${path.relative(root, p)}: ${what}`);
     // The loader must be compiled out (source maps quote the source, so skip them).
     if (!name.endsWith(".map") && /loadSynthetic|synthetic data is available only/.test(text)) hits.push(`${path.relative(root, p)}: synthetic loader`);
-    // The banner's text exists in the page component; it must never be rendered.
-    if (/\.(html|rsc|body)$/.test(name) && /SYNTHETIC/.test(text)) hits.push(`${path.relative(root, p)}: rendered SYNTHETIC label`);
+    // (The Methodology page's labeled "SYNTHETIC EXAMPLE" is allowed; preview labels are not.)
+    if (/\.(html|rsc|body)$/.test(name) && /SYNTHETIC PREVIEW|SYNTHETIC: made-up|>SYNTHETIC<|SYNTHETIC\. Expected move/.test(text)) {
+      hits.push(`${path.relative(root, p)}: rendered synthetic-preview label`);
+    }
   }
 }
 walk(root);

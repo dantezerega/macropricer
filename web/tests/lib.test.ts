@@ -8,7 +8,7 @@ import { segments, niceRange } from "@/lib/series";
 import { kalshiReadout, comparisonReadout } from "@/lib/readout";
 import { LatestSchema, type HistoryPoint, type Summary } from "@/lib/schema";
 
-const synthetic = JSON.parse(readFileSync(path.join(__dirname, "..", "lib", "synthetic", "latest.json"), "utf8"));
+const synthetic = JSON.parse(readFileSync(path.join(__dirname, "..", "lib", "synthetic", "site.json"), "utf8")).latest;
 
 describe("format", () => {
   it("signs and units basis points", () => {
@@ -102,6 +102,6 @@ describe("schema and readout", () => {
   it("never uses banned conclusion words", () => {
     const s: Summary = synthetic.upcoming[0].latest;
     const text = kalshiReadout(s, "2027-01-27") + comparisonReadout(s, "2027-01-27");
-    expect(text).not.toMatch(/arbitrage|edge|mispric/i);
+    expect(text).not.toMatch(/arbitrage|\bedge\b|mispric/i);
   });
 });

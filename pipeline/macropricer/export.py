@@ -10,6 +10,7 @@ Output (overwritten each run; inputs stay append-only):
 
 from __future__ import annotations
 
+import subprocess
 from datetime import date, datetime
 from pathlib import Path
 
@@ -76,6 +77,9 @@ def summarize(ctx: Context, snap: dict, ev_raw: dict) -> dict:
     k = implied_distribution(ev)
     out: dict = {
         "captured_at": snap["captured_at"],
+        # Set on snapshots rebuilt after the fact (e.g. from candlesticks);
+        # live collection never sets it.
+        "rebuilt": bool(snap.get("rebuilt")),
         "kalshi": {
             "as_of": to_iso(as_of),
             "complete": k.complete,
@@ -148,6 +152,7 @@ def _history_point(s: dict) -> dict:
         "band_bp": (c.get("band") or {}).get("total_bp"),
         "label": c.get("label"),
         "status": c.get("status"),
+        "rebuilt": bool(s.get("rebuilt")),
     }
 
 
@@ -165,6 +170,20 @@ def _source_status(snaps: list[dict], key: str, now: datetime, stale_after: floa
     return st
 
 
+def _git_commits(path: Path) -> list[dict]:
+    """Commits that touched a file, oldest first. Needs full git history
+    (the workflow checks out with fetch-depth 0); empty if git is unavailable."""
+    try:
+        out = subprocess.run(
+            ["git", "log", "--format=%H %cI", "--follow", "--", str(path)],
+            capture_output=True, text=True, cwd=storage.REPO_ROOT, check=True, timeout=30,
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    rows = [line.split(" ", 1) for line in out.splitlines() if " " in line]
+    return [{"sha": sha, "committed_at": when} for sha, when in reversed(rows)]
+
+
 def _view_info(ctx: Context, decision: date, repo_views: Path) -> dict:
     name = f"{decision:%Y-%m}-fomc.md"
     path = repo_views / name
@@ -172,12 +191,15 @@ def _view_info(ctx: Context, decision: date, repo_views: Path) -> dict:
     for s in ctx.snapshots:
         h = s.get("views", {}).get(name)
         if h and (not history or history[-1]["sha256"] != h):
-            history.append({"first_captured_at": s["captured_at"], "sha256": h})
+            history.append({"first_captured_at": s["captured_at"], "sha256": h,
+                            "run_url": (s.get("run") or {}).get("url"),
+                            "code_version": s.get("code_version")})
     return {
         "file": f"views/{name}",
         "exists": path.exists(),
         "markdown": path.read_text(encoding="utf-8") if path.exists() else None,
         "capture_history": history,
+        "commits": _git_commits(path) if path.exists() else [],
         "first_captured_before_decision": bool(history)
         and parse_utc(history[0]["first_captured_at"]) < decision_datetime(decision),
     }
@@ -222,8 +244,10 @@ def build(root: Path = storage.DATA, now: datetime | None = None, views_dir: Pat
         hist = per_meeting[md]
         d = date.fromisoformat(md)
         cutoff = pre_decision_cutoff(d, parse_utc(close_times[md]))
-        final_t = last_before([parse_utc(h["captured_at"]) for h in hist], cutoff)
-        final = next((h for h in hist if parse_utc(h["captured_at"]) == final_t), None) if final_t else None
+        # The track record uses only snapshots captured live, never rebuilt ones.
+        live = [h for h in hist if not h.get("rebuilt")]
+        final_t = last_before([parse_utc(h["captured_at"]) for h in live], cutoff)
+        final = next((h for h in live if parse_utc(h["captured_at"]) == final_t), None) if final_t else None
         is_decided = decision_datetime(d) <= now
         doc = {
             "decision_date": md,
@@ -235,6 +259,7 @@ def build(root: Path = storage.DATA, now: datetime | None = None, views_dir: Pat
             "history": [_history_point(h) for h in hist],
             "final_pre_decision": final,
             "outcome": ctx.outcomes.get(md),
+            "kalshi_series": tickers[md].split("-")[0],
             "view": _view_info(ctx, d, views_dir),
             "rules": (storage.read_jsonl(root / "rules" / f"{tickers[md]}.jsonl") or [None])[-1],
         }
@@ -295,6 +320,12 @@ def build(root: Path = storage.DATA, now: datetime | None = None, views_dir: Pat
             for d in upcoming
         ],
         "meeting_files": meeting_files,
+        "meeting_index": [
+            {"decision_date": d["decision_date"], "decided": d["decided"], "event_ticker": d["event_ticker"],
+             "has_view": d["view"]["exists"]}
+            for d in sorted(decided + upcoming, key=lambda d: d["decision_date"])
+        ],
+        "repo_url": "https://github.com/dantezerega/macropricer",
     }
     storage.write_json(site / "latest.json", latest)
     return latest

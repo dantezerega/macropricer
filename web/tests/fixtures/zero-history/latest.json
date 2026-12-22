@@ -1,0 +1,54 @@
+{
+ "assumptions": {
+  "kalshi_fee_verified": false,
+  "kalshi_taker_fee_coef": 0.07,
+  "late_month_amplification": 2.0,
+  "open_bucket_extra_bp": 25,
+  "pairing_window_seconds": 900,
+  "stale_after_seconds": {
+   "effr": 345600,
+   "futures": 93600,
+   "kalshi": 3600
+  },
+  "wide_spread_dollars": 0.05,
+  "zq_tick": 0.005,
+  "zq_tick_verified": false
+ },
+ "code_version": "110432930036",
+ "collection_started": "2027-01-04T15:00:00Z",
+ "effr": {
+  "date": "2026-12-31",
+  "effr": 4.14,
+  "source": "SYNTHETIC",
+  "target_high": 4.25,
+  "target_low": 4.0
+ },
+ "generated_at": "2027-01-04T15:05:00Z",
+ "meeting_files": [],
+ "meeting_index": [],
+ "next_meeting": null,
+ "repo_url": "https://github.com/dantezerega/macropricer",
+ "snapshot_count": 1,
+ "sources": {
+  "effr": {
+   "as_of": "2026-12-31T00:00:00Z",
+   "last_attempt": "2027-01-04T15:00:00Z",
+   "last_attempt_ok": true,
+   "last_error": null,
+   "stale": true
+  },
+  "futures": {
+   "note": "futures not published pending CME data licensing",
+   "published": false
+  },
+  "kalshi": {
+   "as_of": null,
+   "last_attempt": "2027-01-04T15:00:00Z",
+   "last_attempt_ok": false,
+   "last_error": "SourceError: HTTP 503 (synthetic failure)",
+   "stale": true
+  }
+ },
+ "synthetic": true,
+ "upcoming": []
+}

@@ -1,0 +1,298 @@
+{
+ "assumptions": {
+  "kalshi_fee_verified": false,
+  "kalshi_taker_fee_coef": 0.07,
+  "late_month_amplification": 2.0,
+  "open_bucket_extra_bp": 25,
+  "pairing_window_seconds": 900,
+  "stale_after_seconds": {
+   "effr": 345600,
+   "futures": 93600,
+   "kalshi": 3600
+  },
+  "wide_spread_dollars": 0.05,
+  "zq_tick": 0.005,
+  "zq_tick_verified": false
+ },
+ "code_version": "110432930036",
+ "collection_started": "2027-01-04T15:00:00Z",
+ "effr": {
+  "date": "2026-12-31",
+  "effr": 4.14,
+  "source": "SYNTHETIC",
+  "target_high": 4.25,
+  "target_low": 4.0
+ },
+ "generated_at": "2027-01-29T18:50:00Z",
+ "meeting_files": [
+  "2027-01-27",
+  "2027-03-17"
+ ],
+ "meeting_index": [
+  {
+   "decided": true,
+   "decision_date": "2027-01-27",
+   "event_ticker": "SYN-27JAN",
+   "has_view": true
+  },
+  {
+   "decided": false,
+   "decision_date": "2027-03-17",
+   "event_ticker": "SYN-27MAR",
+   "has_view": false
+  }
+ ],
+ "next_meeting": {
+  "decision_date": "2027-03-17",
+  "decision_time": "2027-03-17T18:00:00Z",
+  "event_ticker": "SYN-27MAR"
+ },
+ "repo_url": "https://github.com/dantezerega/macropricer",
+ "snapshot_count": 10,
+ "sources": {
+  "effr": {
+   "as_of": "2026-12-31T00:00:00Z",
+   "last_attempt": "2027-01-27T19:50:00Z",
+   "last_attempt_ok": true,
+   "last_error": null,
+   "stale": true
+  },
+  "futures": {
+   "note": "futures not published pending CME data licensing",
+   "published": false
+  },
+  "kalshi": {
+   "as_of": "2027-01-27T19:50:00Z",
+   "last_attempt": "2027-01-27T19:50:00Z",
+   "last_attempt_ok": true,
+   "last_error": null,
+   "stale": true
+  }
+ },
+ "synthetic": true,
+ "upcoming": [
+  {
+   "decision_date": "2027-03-17",
+   "decision_time": "2027-03-17T18:00:00Z",
+   "event_ticker": "SYN-27MAR",
+   "history": [
+    {
+     "band_bp": null,
+     "futures_move_bp": null,
+     "gap_bp": null,
+     "kalshi_move_bp": 8.4171,
+     "label": null,
+     "rebuilt": false,
+     "status": null,
+     "t": "2027-01-04T15:00:00Z"
+    },
+    {
+     "band_bp": null,
+     "futures_move_bp": null,
+     "gap_bp": null,
+     "kalshi_move_bp": 8.4171,
+     "label": null,
+     "rebuilt": false,
+     "status": null,
+     "t": "2027-01-04T15:30:00Z"
+    },
+    {
+     "band_bp": null,
+     "futures_move_bp": null,
+     "gap_bp": null,
+     "kalshi_move_bp": 8.4171,
+     "label": null,
+     "rebuilt": false,
+     "status": null,
+     "t": "2027-01-04T16:00:00Z"
+    },
+    {
+     "band_bp": null,
+     "futures_move_bp": null,
+     "gap_bp": null,
+     "kalshi_move_bp": 8.4171,
+     "label": null,
+     "rebuilt": false,
+     "status": null,
+     "t": "2027-01-04T16:30:00Z"
+    },
+    {
+     "band_bp": null,
+     "futures_move_bp": null,
+     "gap_bp": null,
+     "kalshi_move_bp": 8.4171,
+     "label": null,
+     "rebuilt": false,
+     "status": null,
+     "t": "2027-01-04T17:00:00Z"
+    },
+    {
+     "band_bp": null,
+     "futures_move_bp": null,
+     "gap_bp": null,
+     "kalshi_move_bp": 8.4171,
+     "label": null,
+     "rebuilt": false,
+     "status": null,
+     "t": "2027-01-04T17:30:00Z"
+    },
+    {
+     "band_bp": null,
+     "futures_move_bp": null,
+     "gap_bp": null,
+     "kalshi_move_bp": 8.4171,
+     "label": null,
+     "rebuilt": false,
+     "status": null,
+     "t": "2027-01-05T00:00:00Z"
+    },
+    {
+     "band_bp": null,
+     "futures_move_bp": null,
+     "gap_bp": null,
+     "kalshi_move_bp": 8.4171,
+     "label": null,
+     "rebuilt": false,
+     "status": null,
+     "t": "2027-01-05T01:00:00Z"
+    },
+    {
+     "band_bp": null,
+     "futures_move_bp": null,
+     "gap_bp": null,
+     "kalshi_move_bp": 8.4171,
+     "label": null,
+     "rebuilt": false,
+     "status": null,
+     "t": "2027-01-27T18:50:00Z"
+    },
+    {
+     "band_bp": null,
+     "futures_move_bp": null,
+     "gap_bp": null,
+     "kalshi_move_bp": 8.4171,
+     "label": null,
+     "rebuilt": false,
+     "status": null,
+     "t": "2027-01-27T19:50:00Z"
+    }
+   ],
+   "latest": {
+    "captured_at": "2027-01-27T19:50:00Z",
+    "comparison": null,
+    "futures": null,
+    "kalshi": {
+     "as_of": "2027-01-27T19:50:00Z",
+     "assumptions": [
+      "'Cut >25bps' valued at -50 bp (open-ended bucket)",
+      "'Hike >25bps' valued at +50 bp (open-ended bucket)"
+     ],
+     "complete": true,
+     "expected_move_bp": 8.4171,
+     "issues": [
+      "SYN-27MAR-C26: one_sided_no_bid"
+     ],
+     "outcomes": [
+      {
+       "ask": 0.01,
+       "ask_size": 500.0,
+       "bid": null,
+       "bid_size": 0.0,
+       "flags": [
+        "one_sided_no_bid"
+       ],
+       "half_spread": 0.005,
+       "label": "Cut >25bps",
+       "last": null,
+       "mid": 0.005,
+       "move_bp": -50,
+       "open_ended": true,
+       "open_interest": 500.0,
+       "probability": 0.005,
+       "ticker": "SYN-27MAR-C26",
+       "volume": 1000.0
+      },
+      {
+       "ask": 0.03,
+       "ask_size": 500.0,
+       "bid": 0.02,
+       "bid_size": 500.0,
+       "flags": [
+        "ok"
+       ],
+       "half_spread": 0.005,
+       "label": "Cut 25bps",
+       "last": null,
+       "mid": 0.025,
+       "move_bp": -25,
+       "open_ended": false,
+       "open_interest": 500.0,
+       "probability": 0.0251,
+       "ticker": "SYN-27MAR-C25",
+       "volume": 1000.0
+      },
+      {
+       "ask": 0.62,
+       "ask_size": 500.0,
+       "bid": 0.6,
+       "bid_size": 500.0,
+       "flags": [
+        "ok"
+       ],
+       "half_spread": 0.01,
+       "label": "Fed maintains rate",
+       "last": null,
+       "mid": 0.61,
+       "move_bp": 0,
+       "open_ended": false,
+       "open_interest": 500.0,
+       "probability": 0.6131,
+       "ticker": "SYN-27MAR-H0",
+       "volume": 1000.0
+      },
+      {
+       "ask": 0.35,
+       "ask_size": 500.0,
+       "bid": 0.33,
+       "bid_size": 500.0,
+       "flags": [
+        "ok"
+       ],
+       "half_spread": 0.01,
+       "label": "Hike 25bps",
+       "last": null,
+       "mid": 0.34,
+       "move_bp": 25,
+       "open_ended": false,
+       "open_interest": 500.0,
+       "probability": 0.3417,
+       "ticker": "SYN-27MAR-H25",
+       "volume": 1000.0
+      },
+      {
+       "ask": 0.02,
+       "ask_size": 500.0,
+       "bid": 0.01,
+       "bid_size": 500.0,
+       "flags": [
+        "ok"
+       ],
+       "half_spread": 0.005,
+       "label": "Hike >25bps",
+       "last": null,
+       "mid": 0.015,
+       "move_bp": 50,
+       "open_ended": true,
+       "open_interest": 500.0,
+       "probability": 0.0151,
+       "ticker": "SYN-27MAR-H26",
+       "volume": 1000.0
+      }
+     ],
+     "raw_sum": 0.995
+    },
+    "rebuilt": false
+   }
+  }
+ ]
+}

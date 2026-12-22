@@ -28,6 +28,16 @@ SCHEMA = 1
 SNAPSHOT_MEETINGS = 4  # Kalshi events captured per snapshot (nearest first)
 
 
+def workflow_run() -> dict | None:
+    """The GitHub Actions run that took this snapshot, if any."""
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not (run_id and repo):
+        return None
+    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+    return {"id": run_id, "url": f"{server}/{repo}/actions/runs/{run_id}"}
+
+
 def code_version() -> str:
     sha = os.environ.get("GITHUB_SHA")
     if sha:
@@ -116,6 +126,9 @@ def capture(
     meetings, m_err = _try(fetch.meetings)
 
     rec: dict = {"schema": SCHEMA, "captured_at": to_iso(now), "code_version": code_version()}
+    run = workflow_run()
+    if run:
+        rec["run"] = run
 
     if events is not None:
         upcoming = [e for e in events if decision_datetime(e.meeting_date) > now or e.close_time > now]
