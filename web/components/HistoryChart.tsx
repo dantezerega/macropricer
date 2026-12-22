@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { HistoryPoint } from "@/lib/schema";
 import { niceRange, segments, type Pt } from "@/lib/series";
 import { fmtBp, fmtBpAbs, fmtDateTimeET } from "@/lib/format";
+import { Badge } from "@/components/ui/badge-clean";
 
 const H = 236;
 const M = { l: 52, r: 14, t: 14, b: 40 };
@@ -141,7 +142,7 @@ export function HistoryChart({
                 <tr key={p.t}>
                   <td>
                     {fmtDateTimeET(p.t)}
-                    {p.rebuilt && <span className="tag">rebuilt</span>}
+                    {p.rebuilt && <Badge className="badge-gap">rebuilt</Badge>}
                   </td>
                   {series.map((s) => (
                     <td key={s.key} className="r num">{fmtBp(p[s.key])}</td>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EmptyState } from "@/components/ui/empty-state-clean";
 import { comparisonEnabled, loadLatest, loadTrackRecord } from "@/lib/data";
 import { fmtBp, fmtDateTimeET, fmtDecisionDate, fmtShortDate } from "@/lib/format";
 
@@ -30,22 +31,22 @@ export default async function TrackRecordPage() {
       </div>
 
       {rows.length === 0 ? (
-        <div className="empty-state">
-          <p style={{ marginTop: 0 }}>
-            <strong>No FOMC decision has passed since collection began</strong>
-            {started ? ` on ${fmtDateTimeET(started)}` : ""}.
-          </p>
-          <p style={{ marginBottom: 0 }}>
-            {next ? (
-              <>
-                The first entry will be the <Link href={`/meetings/${next.decision_date}`}>{fmtDecisionDate(next.decision_date)}</Link>{" "}
-                decision.{" "}
-              </>
-            ) : null}
-            Earlier meetings are not shown because no pre-decision snapshots were captured for them, and none are
-            rebuilt after the fact.
-          </p>
-        </div>
+        <EmptyState
+          icon={null}
+          title="No FOMC decision has passed since collection began"
+          text={
+            <>
+              Collection began {started ? fmtDateTimeET(started) : "recently"}.{" "}
+              {next ? (
+                <>
+                  The first entry will be the{" "}
+                  <Link href={`/meetings/${next.decision_date}`}>{fmtDecisionDate(next.decision_date)}</Link> decision.{" "}
+                </>
+              ) : null}
+              Earlier meetings are not shown: no pre-decision snapshots were captured for them, and none are rebuilt.
+            </>
+          }
+        />
       ) : (
         <div className="table-wrap">
           <table>

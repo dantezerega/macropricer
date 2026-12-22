@@ -120,7 +120,7 @@ try {
           expect(texts.includes("Track record") && texts.includes("Methodology"), `${where}: header links in tab order (${texts.join(" > ")})`);
         }
         if (expectStale && p === "/") {
-          const stale = await evaluate("[...document.querySelectorAll('.facts .tag-warn')].map(e => e.textContent).join(',')");
+          const stale = await evaluate("[...document.querySelectorAll('.facts .ui-bdgc')].map(e => e.textContent).join(',')");
           expect(/Stale/.test(stale ?? ""), `${where}: Stale label shown (got "${stale}")`);
         }
       }

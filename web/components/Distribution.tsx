@@ -1,5 +1,6 @@
 import type { Outcome } from "@/lib/schema";
 import { fmtCents, fmtCount, fmtPct } from "@/lib/format";
+import { Badge } from "@/components/ui/badge-clean";
 
 const FLAG_TEXT: Record<string, string> = {
   one_sided_no_bid: "no bid",
@@ -51,7 +52,7 @@ export function Distribution({ outcomes, caption }: { outcomes: Outcome[]; capti
               </td>
               <td className="r num dist-ba">
                 {fmtCents(o.bid)} / {fmtCents(o.ask)}
-                {flags.length > 0 && <span className="tag">{flags.join(", ")}</span>}
+                {flags.length > 0 && <Badge className="badge-gap">{flags.join(", ")}</Badge>}
               </td>
               <td className="r num dist-w">{width == null ? "n/a" : fmtCents(width)}</td>
               <td className="r num dist-v">{fmtCount(o.volume)}</td>

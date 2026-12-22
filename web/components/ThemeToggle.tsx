@@ -29,5 +29,11 @@ export function ThemeToggle() {
 }
 
 /** Runs before paint so a saved choice does not flash. */
+// Always sets data-theme (saved choice, else the system setting) so components
+// that switch on [data-theme="dark"] follow the system too; follows system
+// changes until the reader picks a mode.
 export const themeInitScript =
-  "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}";
+  "(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),s=null;" +
+  "try{s=localStorage.getItem('theme')}catch(e){}" +
+  "function a(){d.dataset.theme=(s==='light'||s==='dark')?s:(m.matches?'dark':'light')}a();" +
+  "m.addEventListener('change',function(){try{s=localStorage.getItem('theme')}catch(e){}a()})})()";

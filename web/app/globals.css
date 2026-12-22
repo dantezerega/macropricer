@@ -50,6 +50,29 @@
   --focus: #9ab9f2;
 }
 
+/* affectUI design tokens: point at the palette above, which already switches
+   between light and dark, so contrast stays as tested. */
+:root {
+  --aui-font: var(--font-sans), "Instrument Sans", system-ui, sans-serif;
+  --aui-ink: var(--ink);
+  --aui-muted: var(--muted);
+  --aui-placeholder: var(--muted);
+  --aui-surface: var(--bg);
+  --aui-subtle: var(--surface);
+  --aui-border: var(--rule);
+  --aui-border-strong: var(--rule-strong);
+  --aui-focus: var(--focus);
+  --aui-info: var(--accent);
+  --aui-info-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --aui-warning: var(--warn-ink);
+  --aui-warning-soft: var(--warn-bg);
+  --aui-radius-sm: 4px;
+  --aui-radius-lg: 4px;
+  --aui-shadow-card: 0 0 0 1px var(--rule);
+}
+/* The spec allows no decorative motion: rows appear at once. */
+.ui-csc__row { animation: none !important; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -161,20 +184,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .readout { margin: 0; font-size: 1.05rem; max-inline-size: 42rem; }
 .caveat { font-weight: 600; color: var(--warn-ink); }
 .warn-text { color: var(--warn-ink); }
-.tag {
-  display: inline-block;
-  margin-inline-start: 0.35rem;
-  padding: 0 0.4rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 3px;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: var(--ink);
-  white-space: nowrap;
-}
-.verdict .tag { margin-inline-start: 0; font-size: 0.9rem; }
-.tag-strong { border-width: 2px; border-color: var(--ink); font-weight: 600; }
-.tag-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-ink); font-weight: 600; }
+.badge-gap { margin-inline-start: 0.4rem; }
 
 .synthetic-tag {
   display: inline-block;
@@ -269,7 +279,7 @@ tbody th { font-weight: 500; text-align: left; }
   .dist .dist-ba::before { content: "Bid/ask "; }
   .dist .dist-w::before { content: "Width "; }
   .dist .dist-v::before { content: "Vol. "; }
-  .dist .dist-ba .tag { margin-inline-start: 0.25rem; }
+  .dist .dist-ba .ui-bdgc { margin-inline-start: 0.25rem; }
   .bar { inline-size: 4rem; }
   .site-header { gap: 0.5rem 0.9rem; font-size: 0.95rem; }
   .site-header nav { gap: 0.9rem; }
@@ -297,5 +307,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .example { border: 2px dashed var(--warn-ink); padding: 0.75rem 1rem 1rem; margin-block: 1rem; }
 .example > .synthetic-tag { margin: 0 0 0.5rem; }
 .rules-text { white-space: pre-line; font-size: 0.9rem; }
-.empty-state { border: 1px solid var(--rule); background: var(--surface); padding: 1rem; max-inline-size: 44rem; }
+.move-changes { display: grid; gap: 0.35rem; }
+.move-changes .ui-csc { max-width: none; }
+.ui-estc { max-inline-size: 44rem; }
 .toc { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.9rem; margin: 0; padding: 0; list-style: none; }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { loadLatest } from "@/lib/data";
 import { fmtBp, fmtBpAbs, fmtCents, fmtPct, fmtDateTimeET } from "@/lib/format";
 import ex from "@/lib/worked-example.json";
+import { Badge } from "@/components/ui/badge-clean";
 
 export const revalidate = 300;
 export const metadata: Metadata = { title: "Methodology: macropricer" };
@@ -146,7 +147,7 @@ move    = (r_post − r_pre) × 100 bp`}</p>
                   <tr key={r.label}>
                     <th scope="row">
                       {r.label}
-                      {r.flags.includes("one_sided_no_bid") && <span className="tag">no bid</span>}
+                      {r.flags.includes("one_sided_no_bid") && <Badge className="badge-gap">no bid</Badge>}
                     </th>
                     <td className="r num">{fmtBp(r.move_bp, 0)}</td>
                     <td className="r num">{fmtCents(r.bid)} / {fmtCents(r.ask)}</td>

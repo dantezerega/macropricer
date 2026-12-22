@@ -11,6 +11,7 @@ import { ViewSection } from "@/components/ViewSection";
 import { comparisonEnabled, loadLatest, loadMeeting } from "@/lib/data";
 import { fmtBp, fmtDateTimeET, fmtDecisionDate, fmtShortDate, fmtTimeET } from "@/lib/format";
 import { comparisonReadout, kalshiReadout } from "@/lib/readout";
+import { Badge } from "@/components/ui/badge-clean";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -84,7 +85,7 @@ export default async function MeetingPage({ params }: Props) {
               )}
               . <span className="muted">Source: {m.outcome.source ?? "NY Fed"}.</span>
               {m.outcome.flags && m.outcome.flags.length > 0 && (
-                <span className="tag tag-warn">{m.outcome.flags.join(", ").replaceAll("_", " ")}</span>
+                <Badge tone="warning" className="badge-gap">{m.outcome.flags.join(", ").replaceAll("_", " ")}</Badge>
               )}
             </p>
           ) : (

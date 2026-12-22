@@ -5,6 +5,7 @@ import { Freshness } from "@/components/Freshness";
 import { ComparisonHeadline, KalshiHeadline } from "@/components/Headline";
 import { HistoryChart, type Series } from "@/components/HistoryChart";
 import { LaterMeetings } from "@/components/LaterMeetings";
+import { MoveChanges } from "@/components/MoveChanges";
 import { comparisonEnabled, loadLatest } from "@/lib/data";
 import { fmtDateTimeET, fmtDecisionDate, fmtRate, fmtTimeET } from "@/lib/format";
 import { comparisonReadout, kalshiReadout } from "@/lib/readout";
@@ -114,6 +115,7 @@ export default async function Home() {
               </dd>
             </div>
           </dl>
+          <MoveChanges upcoming={data.upcoming} />
           <LaterMeetings meetings={data.upcoming.slice(1)} showFutures={full} />
         </aside>
       </section>

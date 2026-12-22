@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Latest, Summary } from "@/lib/schema";
 import { fmtBp, fmtBpAbs, fmtShortDate } from "@/lib/format";
+import { Badge } from "@/components/ui/badge-clean";
 
 /** State A: Kalshi only. */
 export function KalshiHeadline({ s, decisionDate }: { s: Summary; decisionDate: string }) {
@@ -53,11 +54,11 @@ export function ComparisonHeadline({
       </dl>
       <p className="verdict">
         {ok && c?.label ? (
-          <span className={c.label === "within frictions" ? "tag" : "tag tag-strong"}>
+          <Badge size="md" tone={c.label === "within frictions" ? "neutral" : "info"}>
             {c.label === "within frictions" ? "Within frictions" : "Exceeds frictions"}
-          </span>
+          </Badge>
         ) : (
-          <span className="tag tag-warn">{c?.status === "not_comparable" ? "Not comparable" : "Incomplete"}</span>
+          <Badge size="md" tone="warning">{c?.status === "not_comparable" ? "Not comparable" : "Incomplete"}</Badge>
         )}{" "}
         <span className="muted">
           Expected moves for {fmtShortDate(decisionDate)}. Gap = Kalshi minus futures.

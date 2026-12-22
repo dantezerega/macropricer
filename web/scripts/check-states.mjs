@@ -8,6 +8,7 @@
 import { cpSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fmtBp, fmtCents, fmtCount, fmtDateTimeET, fmtPct, fmtRate } from "../lib/format.ts";
+import { moveChanges } from "../lib/changes.ts";
 
 const base = process.argv[2] ?? "http://localhost:3103";
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
@@ -59,11 +60,15 @@ const states = {
     expect(!html.includes("Friction band"), "home: no gap cards in state A");
     expect(html.includes("gap"), "home: collection gap marked on chart");
     expect(!html.includes("Latest fetch failed"), "home: no failure note when fresh");
+    const ch = moveChanges(latest.upcoming);
+    expect(html.includes(ch.sinceLabel), `home: what's-changed reference time "${ch.sinceLabel}"`);
+    for (const c of ch.changes) expect(html.includes(c.label) && html.includes(c.change), `home: change row ${c.label}: ${c.change}`);
     const m = await get(`/meetings/${latest.upcoming[0].decision_date}`);
     expect(m.status === 200, "meeting page loads");
     numbersMatch(m.html, s, "meeting");
     expect(m.html.includes("No view published."), "meeting: no-view state");
-    expect(!banned.test(html + m.html), "no banned conclusion words");
+    const visible = (h) => h.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, "");
+    expect(!banned.test(visible(html) + visible(m.html)), "no banned conclusion words in page text");
   },
   async "failed-source"({ latest }) {
     const { html } = await get("/");
