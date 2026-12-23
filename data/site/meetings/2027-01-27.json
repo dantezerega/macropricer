@@ -4,11 +4,11 @@
   "decision_time": "2027-01-27T19:00:00Z",
   "event_ticker": "KXFEDDECISION-27JAN",
   "final_pre_decision": {
-    "captured_at": "2026-12-23T05:48:00Z",
+    "captured_at": "2026-12-23T07:13:36Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-23T05:48:00Z",
+      "as_of": "2026-12-23T07:13:36Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -60,9 +60,9 @@
         },
         {
           "ask": 0.15,
-          "ask_size": 3055.43,
+          "ask_size": 1511.39,
           "bid": 0.14,
-          "bid_size": 14038.92,
+          "bid_size": 13337.92,
           "flags": [
             "ok"
           ],
@@ -72,16 +72,16 @@
           "mid": 0.145,
           "move_bp": 0,
           "open_ended": false,
-          "open_interest": 639081.95,
+          "open_interest": 640625.99,
           "probability": 0.1443,
           "ticker": "KXFEDDECISION-27JAN-H0",
-          "volume": 1498628.02
+          "volume": 1500172.06
         },
         {
           "ask": 0.84,
-          "ask_size": 29757.65,
+          "ask_size": 29736.86,
           "bid": 0.83,
-          "bid_size": 168000.3,
+          "bid_size": 168072.25,
           "flags": [
             "ok"
           ],
@@ -91,14 +91,14 @@
           "mid": 0.835,
           "move_bp": 25,
           "open_ended": false,
-          "open_interest": 1023703.87,
+          "open_interest": 1023734.66,
           "probability": 0.8308,
           "ticker": "KXFEDDECISION-27JAN-H25",
-          "volume": 1944161.13
+          "volume": 1944220.97
         },
         {
           "ask": 0.02,
-          "ask_size": 667595.65,
+          "ask_size": 669694.65,
           "bid": 0.01,
           "bid_size": 371838.53,
           "flags": [
@@ -200,16 +200,26 @@
       "rebuilt": false,
       "status": null,
       "t": "2026-12-23T05:48:00Z"
+    },
+    {
+      "band_bp": null,
+      "futures_move_bp": null,
+      "gap_bp": null,
+      "kalshi_move_bp": 21.1443,
+      "label": null,
+      "rebuilt": false,
+      "status": null,
+      "t": "2026-12-23T07:13:36Z"
     }
   ],
   "kalshi_close_time": "2027-01-27T18:59:00Z",
   "kalshi_series": "KXFEDDECISION",
   "latest": {
-    "captured_at": "2026-12-23T05:48:00Z",
+    "captured_at": "2026-12-23T07:13:36Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-23T05:48:00Z",
+      "as_of": "2026-12-23T07:13:36Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -261,9 +271,9 @@
         },
         {
           "ask": 0.15,
-          "ask_size": 3055.43,
+          "ask_size": 1511.39,
           "bid": 0.14,
-          "bid_size": 14038.92,
+          "bid_size": 13337.92,
           "flags": [
             "ok"
           ],
@@ -273,16 +283,16 @@
           "mid": 0.145,
           "move_bp": 0,
           "open_ended": false,
-          "open_interest": 639081.95,
+          "open_interest": 640625.99,
           "probability": 0.1443,
           "ticker": "KXFEDDECISION-27JAN-H0",
-          "volume": 1498628.02
+          "volume": 1500172.06
         },
         {
           "ask": 0.84,
-          "ask_size": 29757.65,
+          "ask_size": 29736.86,
           "bid": 0.83,
-          "bid_size": 168000.3,
+          "bid_size": 168072.25,
           "flags": [
             "ok"
           ],
@@ -292,14 +302,14 @@
           "mid": 0.835,
           "move_bp": 25,
           "open_ended": false,
-          "open_interest": 1023703.87,
+          "open_interest": 1023734.66,
           "probability": 0.8308,
           "ticker": "KXFEDDECISION-27JAN-H25",
-          "volume": 1944161.13
+          "volume": 1944220.97
         },
         {
           "ask": 0.02,
-          "ask_size": 667595.65,
+          "ask_size": 669694.65,
           "bid": 0.01,
           "bid_size": 371838.53,
           "flags": [
