@@ -4,11 +4,11 @@
   "decision_time": "2027-04-28T18:00:00Z",
   "event_ticker": "KXFEDDECISION-27APR",
   "final_pre_decision": {
-    "captured_at": "2026-12-24T05:50:27Z",
+    "captured_at": "2026-12-24T07:25:37Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-24T05:50:27Z",
+      "as_of": "2026-12-24T07:25:37Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -40,7 +40,7 @@
         },
         {
           "ask": 0.08,
-          "ask_size": 595.5,
+          "ask_size": 615.5,
           "bid": 0.07,
           "bid_size": 1707.26,
           "flags": [
@@ -249,16 +249,26 @@
       "rebuilt": false,
       "status": null,
       "t": "2026-12-24T05:50:27Z"
+    },
+    {
+      "band_bp": null,
+      "futures_move_bp": null,
+      "gap_bp": null,
+      "kalshi_move_bp": 3.9062,
+      "label": null,
+      "rebuilt": false,
+      "status": null,
+      "t": "2026-12-24T07:25:37Z"
     }
   ],
   "kalshi_close_time": "2027-04-28T17:59:00Z",
   "kalshi_series": "KXFEDDECISION",
   "latest": {
-    "captured_at": "2026-12-24T05:50:27Z",
+    "captured_at": "2026-12-24T07:25:37Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-24T05:50:27Z",
+      "as_of": "2026-12-24T07:25:37Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -290,7 +300,7 @@
         },
         {
           "ask": 0.08,
-          "ask_size": 595.5,
+          "ask_size": 615.5,
           "bid": 0.07,
           "bid_size": 1707.26,
           "flags": [
