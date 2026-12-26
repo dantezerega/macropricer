@@ -4,11 +4,11 @@
   "decision_time": "2027-04-28T18:00:00Z",
   "event_ticker": "KXFEDDECISION-27APR",
   "final_pre_decision": {
-    "captured_at": "2026-12-26T03:17:41Z",
+    "captured_at": "2026-12-26T07:15:55Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-26T03:17:41Z",
+      "as_of": "2026-12-26T07:15:55Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -21,7 +21,7 @@
           "ask": 0.02,
           "ask_size": 552.0,
           "bid": 0.01,
-          "bid_size": 55406.2,
+          "bid_size": 55380.2,
           "flags": [
             "ok"
           ],
@@ -97,7 +97,7 @@
           "ask": 0.02,
           "ask_size": 1102.02,
           "bid": 0.01,
-          "bid_size": 134.0,
+          "bid_size": 129.0,
           "flags": [
             "ok"
           ],
@@ -347,16 +347,26 @@
       "rebuilt": false,
       "status": null,
       "t": "2026-12-26T03:17:41Z"
+    },
+    {
+      "band_bp": null,
+      "futures_move_bp": null,
+      "gap_bp": null,
+      "kalshi_move_bp": 4.1451,
+      "label": null,
+      "rebuilt": false,
+      "status": null,
+      "t": "2026-12-26T07:15:55Z"
     }
   ],
   "kalshi_close_time": "2027-04-28T17:59:00Z",
   "kalshi_series": "KXFEDDECISION",
   "latest": {
-    "captured_at": "2026-12-26T03:17:41Z",
+    "captured_at": "2026-12-26T07:15:55Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-26T03:17:41Z",
+      "as_of": "2026-12-26T07:15:55Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -369,7 +379,7 @@
           "ask": 0.02,
           "ask_size": 552.0,
           "bid": 0.01,
-          "bid_size": 55406.2,
+          "bid_size": 55380.2,
           "flags": [
             "ok"
           ],
@@ -445,7 +455,7 @@
           "ask": 0.02,
           "ask_size": 1102.02,
           "bid": 0.01,
-          "bid_size": 134.0,
+          "bid_size": 129.0,
           "flags": [
             "ok"
           ],
