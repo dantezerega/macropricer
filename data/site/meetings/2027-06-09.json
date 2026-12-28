@@ -4,11 +4,11 @@
   "decision_time": "2027-06-09T18:00:00Z",
   "event_ticker": "KXFEDDECISION-27JUN",
   "final_pre_decision": {
-    "captured_at": "2026-12-27T20:44:06Z",
+    "captured_at": "2026-12-28T01:10:02Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-27T20:44:06Z",
+      "as_of": "2026-12-28T01:10:02Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -40,28 +40,28 @@
         },
         {
           "ask": 0.05,
-          "ask_size": 125.0,
+          "ask_size": 87.0,
           "bid": 0.04,
-          "bid_size": 481.21,
+          "bid_size": 1211.71,
           "flags": [
             "ok"
           ],
           "half_spread": 0.005,
           "label": "Cut 25bps",
-          "last": 0.07,
+          "last": 0.04,
           "mid": 0.045,
           "move_bp": -25,
           "open_ended": false,
-          "open_interest": 19831.5,
+          "open_interest": 19811.5,
           "probability": 0.0441,
           "ticker": "KXFEDDECISION-27JUN-C25",
-          "volume": 26030.88
+          "volume": 26050.88
         },
         {
           "ask": 0.64,
           "ask_size": 56.0,
           "bid": 0.63,
-          "bid_size": 7.0,
+          "bid_size": 43.0,
           "flags": [
             "ok"
           ],
@@ -429,16 +429,26 @@
       "rebuilt": false,
       "status": null,
       "t": "2026-12-27T20:44:06Z"
+    },
+    {
+      "band_bp": null,
+      "futures_move_bp": null,
+      "gap_bp": null,
+      "kalshi_move_bp": 5.8824,
+      "label": null,
+      "rebuilt": false,
+      "status": null,
+      "t": "2026-12-28T01:10:02Z"
     }
   ],
   "kalshi_close_time": "2027-06-09T17:59:00Z",
   "kalshi_series": "KXFEDDECISION",
   "latest": {
-    "captured_at": "2026-12-27T20:44:06Z",
+    "captured_at": "2026-12-28T01:10:02Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2026-12-27T20:44:06Z",
+      "as_of": "2026-12-28T01:10:02Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
@@ -470,28 +480,28 @@
         },
         {
           "ask": 0.05,
-          "ask_size": 125.0,
+          "ask_size": 87.0,
           "bid": 0.04,
-          "bid_size": 481.21,
+          "bid_size": 1211.71,
           "flags": [
             "ok"
           ],
           "half_spread": 0.005,
           "label": "Cut 25bps",
-          "last": 0.07,
+          "last": 0.04,
           "mid": 0.045,
           "move_bp": -25,
           "open_ended": false,
-          "open_interest": 19831.5,
+          "open_interest": 19811.5,
           "probability": 0.0441,
           "ticker": "KXFEDDECISION-27JUN-C25",
-          "volume": 26030.88
+          "volume": 26050.88
         },
         {
           "ask": 0.64,
           "ask_size": 56.0,
           "bid": 0.63,
-          "bid_size": 7.0,
+          "bid_size": 43.0,
           "flags": [
             "ok"
           ],
