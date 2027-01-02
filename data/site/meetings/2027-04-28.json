@@ -4,17 +4,17 @@
   "decision_time": "2027-04-28T18:00:00Z",
   "event_ticker": "KXFEDDECISION-27APR",
   "final_pre_decision": {
-    "captured_at": "2027-01-02T07:42:50Z",
+    "captured_at": "2027-01-02T12:17:23Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2027-01-02T07:42:50Z",
+      "as_of": "2027-01-02T12:17:23Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
       ],
       "complete": true,
-      "expected_move_bp": 8.2512,
+      "expected_move_bp": 8.1683,
       "issues": [],
       "outcomes": [
         {
@@ -32,15 +32,15 @@
           "move_bp": -50,
           "open_ended": true,
           "open_interest": 7530.66,
-          "probability": 0.0246,
+          "probability": 0.0248,
           "ticker": "KXFEDDECISION-27APR-C26",
           "volume": 11152.94
         },
         {
           "ask": 0.08,
-          "ask_size": 383.01,
+          "ask_size": 1216.28,
           "bid": 0.07,
-          "bid_size": 498.99,
+          "bid_size": 470.99,
           "flags": [
             "ok"
           ],
@@ -50,10 +50,10 @@
           "mid": 0.075,
           "move_bp": -25,
           "open_ended": false,
-          "open_interest": 92774.38,
-          "probability": 0.0739,
+          "open_interest": 92824.38,
+          "probability": 0.0743,
           "ticker": "KXFEDDECISION-27APR-C25",
-          "volume": 127866.33
+          "volume": 127916.33
         },
         {
           "ask": 0.49,
@@ -70,26 +70,26 @@
           "move_bp": 0,
           "open_ended": false,
           "open_interest": 65457.11,
-          "probability": 0.4778,
+          "probability": 0.4802,
           "ticker": "KXFEDDECISION-27APR-H0",
           "volume": 105737.05
         },
         {
           "ask": 0.41,
           "ask_size": 546.13,
-          "bid": 0.39,
-          "bid_size": 200.0,
+          "bid": 0.38,
+          "bid_size": 475.76,
           "flags": [
             "ok"
           ],
-          "half_spread": 0.01,
+          "half_spread": 0.015,
           "label": "Hike 25bps",
           "last": 0.4,
-          "mid": 0.4,
+          "mid": 0.395,
           "move_bp": 25,
           "open_ended": false,
           "open_interest": 122843.62,
-          "probability": 0.3941,
+          "probability": 0.3911,
           "ticker": "KXFEDDECISION-27APR-H25",
           "volume": 149043.41
         },
@@ -97,7 +97,7 @@
           "ask": 0.04,
           "ask_size": 31.02,
           "bid": 0.02,
-          "bid_size": 354.61,
+          "bid_size": 380.61,
           "flags": [
             "ok"
           ],
@@ -108,12 +108,12 @@
           "move_bp": 50,
           "open_ended": true,
           "open_interest": 3754.58,
-          "probability": 0.0296,
+          "probability": 0.0297,
           "ticker": "KXFEDDECISION-27APR-H26",
-          "volume": 26981.55
+          "volume": 26982.45
         }
       ],
-      "raw_sum": 1.015
+      "raw_sum": 1.01
     },
     "rebuilt": false
   },
@@ -657,22 +657,32 @@
       "rebuilt": false,
       "status": null,
       "t": "2027-01-02T07:42:50Z"
+    },
+    {
+      "band_bp": null,
+      "futures_move_bp": null,
+      "gap_bp": null,
+      "kalshi_move_bp": 8.1683,
+      "label": null,
+      "rebuilt": false,
+      "status": null,
+      "t": "2027-01-02T12:17:23Z"
     }
   ],
   "kalshi_close_time": "2027-04-28T17:59:00Z",
   "kalshi_series": "KXFEDDECISION",
   "latest": {
-    "captured_at": "2027-01-02T07:42:50Z",
+    "captured_at": "2027-01-02T12:17:23Z",
     "comparison": null,
     "futures": null,
     "kalshi": {
-      "as_of": "2027-01-02T07:42:50Z",
+      "as_of": "2027-01-02T12:17:23Z",
       "assumptions": [
         "'Cut >25bps' valued at -50 bp (open-ended bucket)",
         "'Hike >25bps' valued at +50 bp (open-ended bucket)"
       ],
       "complete": true,
-      "expected_move_bp": 8.2512,
+      "expected_move_bp": 8.1683,
       "issues": [],
       "outcomes": [
         {
@@ -690,15 +700,15 @@
           "move_bp": -50,
           "open_ended": true,
           "open_interest": 7530.66,
-          "probability": 0.0246,
+          "probability": 0.0248,
           "ticker": "KXFEDDECISION-27APR-C26",
           "volume": 11152.94
         },
         {
           "ask": 0.08,
-          "ask_size": 383.01,
+          "ask_size": 1216.28,
           "bid": 0.07,
-          "bid_size": 498.99,
+          "bid_size": 470.99,
           "flags": [
             "ok"
           ],
@@ -708,10 +718,10 @@
           "mid": 0.075,
           "move_bp": -25,
           "open_ended": false,
-          "open_interest": 92774.38,
-          "probability": 0.0739,
+          "open_interest": 92824.38,
+          "probability": 0.0743,
           "ticker": "KXFEDDECISION-27APR-C25",
-          "volume": 127866.33
+          "volume": 127916.33
         },
         {
           "ask": 0.49,
@@ -728,26 +738,26 @@
           "move_bp": 0,
           "open_ended": false,
           "open_interest": 65457.11,
-          "probability": 0.4778,
+          "probability": 0.4802,
           "ticker": "KXFEDDECISION-27APR-H0",
           "volume": 105737.05
         },
         {
           "ask": 0.41,
           "ask_size": 546.13,
-          "bid": 0.39,
-          "bid_size": 200.0,
+          "bid": 0.38,
+          "bid_size": 475.76,
           "flags": [
             "ok"
           ],
-          "half_spread": 0.01,
+          "half_spread": 0.015,
           "label": "Hike 25bps",
           "last": 0.4,
-          "mid": 0.4,
+          "mid": 0.395,
           "move_bp": 25,
           "open_ended": false,
           "open_interest": 122843.62,
-          "probability": 0.3941,
+          "probability": 0.3911,
           "ticker": "KXFEDDECISION-27APR-H25",
           "volume": 149043.41
         },
@@ -755,7 +765,7 @@
           "ask": 0.04,
           "ask_size": 31.02,
           "bid": 0.02,
-          "bid_size": 354.61,
+          "bid_size": 380.61,
           "flags": [
             "ok"
           ],
@@ -766,12 +776,12 @@
           "move_bp": 50,
           "open_ended": true,
           "open_interest": 3754.58,
-          "probability": 0.0296,
+          "probability": 0.0297,
           "ticker": "KXFEDDECISION-27APR-H26",
-          "volume": 26981.55
+          "volume": 26982.45
         }
       ],
-      "raw_sum": 1.015
+      "raw_sum": 1.01
     },
     "rebuilt": false
   },
